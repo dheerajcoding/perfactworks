@@ -9,7 +9,7 @@ export function LiveProjects() {
             <div className="mt-10 grid gap-x-8 gap-y-12 lg:grid-cols-12">
               {live.map((p, i) => (
                 <a key={p.t} href={p.u} target="_blank" rel="noopener" className={`group block ${i === 0 ? 'lg:col-span-12 lg:grid lg:grid-cols-[1.65fr_1fr] lg:items-end lg:gap-10' : 'lg:col-span-6'}`}>
-                  <Image src={p.img!} alt={`${p.t} website`} width={1000} height={601} sizes={i === 0 ? '(min-width:1024px) 740px, 100vw' : '(min-width:1024px) 590px, 100vw'} className="stand w-full rounded-lg border border-slate-200" />
+                  <Image src={p.img!} alt={`${p.t} website`} width={1000} height={601} sizes={i === 0 ? '(min-width:1024px) 740px, 100vw' : '(min-width:1024px) 590px, 100vw'} className="w-full rounded-lg border border-slate-200" />
                   <div className={i === 0 ? 'mt-5 lg:mt-0 lg:pb-2' : 'mt-5'}>
                     <p className="text-slate-600">{p.c === 'US' ? 'Client in the United States' : 'Client in India'}</p>
                     <h3 className={`wide mt-1 font-bold text-deep ${i === 0 ? 'text-3xl' : 'text-2xl'}`}>{p.t}</h3>
@@ -28,7 +28,7 @@ export function OtherProjects() {
             <div className="grid gap-10 lg:grid-cols-2">
               {rest.filter((p) => p.img).map((p) => (
                 <figure key={p.t}>
-                  <div className="stand h-[230px] overflow-hidden rounded-lg bg-white sm:h-[290px]"><Image src={p.img!} alt={`${p.t} screen`} width={900} height={500} sizes="(min-width:1024px) 590px, 100vw" className="w-full" /></div>
+                  <div className="h-[230px] overflow-hidden rounded-lg bg-white sm:h-[290px]"><Image src={p.img!} alt={`${p.t} screen`} width={900} height={500} sizes="(min-width:1024px) 590px, 100vw" className="w-full" /></div>
                   <figcaption className="mt-4"><h3 className="wide text-xl font-bold text-deep">{p.t}</h3><p className="mt-1 text-slate-700">{p.d}</p></figcaption>
                 </figure>
               ))}

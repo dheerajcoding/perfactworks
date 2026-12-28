@@ -7,16 +7,16 @@ export default function ContactNew() {
       <div className="container-custom">
         <div className="grid items-start gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
           <div>
-            <h1 className="text-3xl font-bold leading-tight text-slate-900 sm:text-5xl">Book a free 30-minute call</h1>
+            <h1 className="wide text-[clamp(34px,4.6vw,56px)] leading-[1.08] text-deep">Book a free 30-minute call</h1>
             <p className="mt-3 max-w-xl text-lg text-slate-600">Tell us what you need. A rough idea is enough, and you get a fixed written quote within 48 hours of the call.</p>
-            <div data-lead-form className="relative mt-7 overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-teal-md sm:p-8">
+            <div data-lead-form className="relative mt-7 overflow-hidden rounded border border-slate-200 bg-white p-5 shadow-teal-md sm:p-8">
               <LeadForm />
             </div>
           </div>
           <aside className="space-y-8 lg:pt-4">
             <div>
               <h2 className="text-xl font-bold text-slate-900">Rather talk now?</h2>
-              <a href={waLink('Hi PerfactWorks, I would like to discuss a project.')} target="_blank" rel="noopener" className="mt-4 flex h-12 items-center justify-center rounded-xl border-2 border-primary-700 px-6 font-semibold text-primary-800 transition-colors hover:bg-primary-50">Chat on WhatsApp</a>
+              <a href={waLink('Hi PerfactWorks, I would like to discuss a project.')} target="_blank" rel="noopener" className="mt-4 flex h-12 items-center justify-center rounded border-2 border-primary-700 px-6 font-semibold text-primary-800 transition-colors hover:bg-primary-50">Chat on WhatsApp</a>
               <dl className="mt-5 space-y-3 text-slate-700">
                 <div><dt className="text-sm text-slate-500">Phone</dt><dd className="font-semibold"><a className="hover:text-primary-700" href={`tel:+${CONTACT.whatsapp}`}>{CONTACT.phone}</a><br /><a className="hover:text-primary-700" href="tel:+919999631770">+91 99996 31770</a></dd></div>
                 <div><dt className="text-sm text-slate-500">Email</dt><dd className="font-semibold"><a className="hover:text-primary-700" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></dd></div>

@@ -7,7 +7,9 @@ import WhatsAppFloat from '@/components/WhatsAppFloat'
 import SeoJsonLd from '@/components/SeoJsonLd'
 import { generateOrganizationSchema, generateWebsiteSchema, generateCoreServiceSchemas, SITE_NAME } from '@/lib/seo'
 
-const mona = localFont({ src: './fonts/mona.woff2', weight: '400 800', variable: '--font-mona', display: 'swap', declarations: [{ prop: 'font-stretch', value: '100% 125%' }] })
+const sans = localFont({ src: './fonts/sans.woff2', weight: '400 700', variable: '--font-sans', display: 'swap' })
+const display = localFont({ src: './fonts/mona.woff2', weight: '400 800', variable: '--font-display', display: 'swap', declarations: [{ prop: 'font-stretch', value: '100% 125%' }] })
+const serif = localFont({ src: './fonts/serif.woff2', weight: '400 600', variable: '--font-serif', display: 'swap', preload: false })
 
 // Runs before the page paints, so visitors never see prices flip: India sees rupees, everyone else dollars
 const currencyScript = `try{var c=localStorage.getItem('pw_cur');if(!c)c=/Kolkata|Calcutta/.test(Intl.DateTimeFormat().resolvedOptions().timeZone)?'inr':'usd';document.documentElement.dataset.cur=c}catch(e){}`
@@ -80,7 +82,7 @@ export default function RootLayout({
   const serviceSchemas = generateCoreServiceSchemas()
 
   return (
-    <html lang="en" data-cur="inr" suppressHydrationWarning className={`scroll-smooth ${mona.variable}`}>
+    <html lang="en" data-cur="inr" suppressHydrationWarning data-scroll-behavior="smooth" className={`scroll-smooth ${sans.variable} ${serif.variable} ${display.variable}`}>
       <body className="font-sans overflow-x-hidden bg-white text-slate-900 antialiased">
         <script dangerouslySetInnerHTML={{ __html: currencyScript }} />
         <SeoJsonLd data={[organizationSchema, websiteSchema, ...serviceSchemas]} />

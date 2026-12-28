@@ -4,14 +4,17 @@ import { CONTACT, waLink } from '@/components/home/content'
 import { getSource, track } from '@/lib/track'
 
 export const NEEDS = [
+  { id: 'pharmacy', label: 'Medical store or pharma: website, stock, billing' },
   { id: 'website', label: 'Website or landing page' },
   { id: 'crm', label: 'Custom CRM or internal tool' },
   { id: 'automation', label: 'Meta / WhatsApp automation' },
   { id: 'ai-voice', label: 'AI voice agent' },
   { id: 'web-app', label: 'Web app or customer portal' },
   { id: 'mobile-app', label: 'Mobile app' },
-  { id: 'seo', label: 'SEO' },
-  { id: 'video', label: 'Video editing or motion design' },
+  { id: 'ui-ux', label: 'UI/UX design' },
+  { id: 'ecommerce', label: 'Online store' },
+  { id: 'seo', label: 'SEO and digital growth' },
+  { id: 'video', label: 'Graphic or motion design' },
   { id: 'student-project', label: 'Student project' },
   { id: 'other', label: 'Something else / not sure' },
 ]
@@ -114,12 +117,12 @@ export default function LeadForm({ tone = 'light', need = '', cta = 'Book my fre
   const dark = tone === 'dark'
   const field = dark
     ? 'w-full rounded-xl border border-white/15 bg-ink/70 px-4 py-3 text-base text-snow placeholder:text-fog/70 outline-none focus:border-mint focus:ring-2 focus:ring-mint/30'
-    : 'w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-slate-900 placeholder:text-slate-400 outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-200'
+    : 'w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-slate-900 placeholder:text-slate-400 outline-none focus:border-petrol focus:ring-2 focus:ring-primary-200'
   const label = `mb-1.5 block text-sm font-medium ${dark ? 'text-fog' : 'text-slate-700'}`
   const muted = dark ? 'text-fog' : 'text-slate-500'
   const primary = dark
     ? 'home-btn-primary h-12 w-full px-6'
-    : 'inline-flex h-12 w-full items-center justify-center rounded-xl bg-petrol px-6 font-semibold text-white transition-colors hover:bg-deep disabled:opacity-60'
+    : 'inline-flex h-12 w-full items-center justify-center rounded-full bg-petrol px-6 font-bold text-white transition-colors hover:bg-deep disabled:opacity-60'
   const err = (k: string) => errors[k] ? <p id={`lf-${k}-err`} className={`mt-1 text-sm ${dark ? 'text-coral' : 'text-red-700'}`}>{errors[k]}</p> : null
   const aria = (k: string) => ({ 'aria-invalid': !!errors[k], 'aria-describedby': errors[k] ? `lf-${k}-err` : undefined })
   const opt = <span className="font-normal opacity-80">(optional)</span>
@@ -147,11 +150,11 @@ export default function LeadForm({ tone = 'light', need = '', cta = 'Book my fre
         {err('email')}
       </div>
       <div>
-        <label htmlFor="lf-phone" className={label}>WhatsApp number {opt}</label>
+        <label htmlFor="lf-phone" className={label}>Phone or WhatsApp {opt}</label>
         <input id="lf-phone" name="phone" type="tel" autoComplete="tel" value={f.phone} onChange={set} className={field} placeholder="With country code" />
       </div>
       <div>
-        <label htmlFor="lf-service" className={label}>What do you need?</label>
+        <label htmlFor="lf-service" className={label}>Service required</label>
         <select id="lf-service" name="service" value={f.service} onChange={set} className={field} {...aria('service')}>
           <option value="" disabled>Choose one</option>
           {NEEDS.map((n) => <option key={n.id} value={n.id}>{n.label}</option>)}
@@ -160,7 +163,7 @@ export default function LeadForm({ tone = 'light', need = '', cta = 'Book my fre
       </div>
       <div className="sm:col-span-2">
         <div className="flex items-center justify-between">
-          <label htmlFor="lf-budget" className={label}>Budget {opt}</label>
+          <label htmlFor="lf-budget" className={label}>Project budget {opt}</label>
           <button type="button" onClick={() => { setCurrency(currency === 'INR' ? 'USD' : 'INR'); setF((v) => ({ ...v, budget: '' })) }} className={`mb-1.5 text-sm underline underline-offset-2 ${muted}`}>
             Show in {currency === 'INR' ? 'USD' : 'INR'}
           </button>
@@ -171,7 +174,7 @@ export default function LeadForm({ tone = 'light', need = '', cta = 'Book my fre
         </select>
       </div>
       <div className="sm:col-span-2">
-        <label htmlFor="lf-message" className={label}>Anything we should know? {opt}</label>
+        <label htmlFor="lf-message" className={label}>Project description {opt}</label>
         <textarea id="lf-message" name="message" rows={3} value={f.message} onChange={set} className={field} />
       </div>
       <div className="absolute -left-[9999px]" aria-hidden="true">

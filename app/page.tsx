@@ -6,152 +6,201 @@ import Footer from '@/components/Footer'
 import LeadForm from '@/components/LeadForm'
 import Price from '@/components/Price'
 import CurrencyToggle from '@/components/CurrencyToggle'
-import LeadFlow from '@/components/home/LeadFlow'
-import { CONTACT, FAQS, FOUNDER, PRICING, PROCESS, PROMISES, waLink } from '@/components/home/content'
-import { LiveProjects, OtherProjects } from '@/components/home/Projects'
+import { CONTACT, FAQS, PRICING, PROJECTS, waLink } from '@/components/home/content'
 import { SAMPLES } from '@/components/samples/list'
+import Hero3D from '@/components/home3d/Hero3D'
+import Motion from '@/components/home3d/Motion'
+import TechMap from '@/components/home3d/TechMap'
+import Quotes from '@/components/home3d/Quotes'
+import { Care, Cash, Hrms, Passalk, Pooja, Voice } from '@/components/home3d/Mockups'
 
 export const metadata: Metadata = {
-  title: 'PerfactWorks | Websites, CRM, WhatsApp Automation and AI for Business',
-  description: 'PerfactWorks builds websites, CRMs, WhatsApp automation, AI voice agents and apps for businesses in India and the US. Fixed written quotes, and you own the code.',
+  title: 'PerfactWorks | Websites, Apps, AI Automation and Design',
+  description: 'PerfactWorks designs, develops and automates websites, web apps, mobile apps and AI tools for businesses in India and the US. Fixed written quotes, and you own the code.',
   alternates: { canonical: '/' },
 }
 
-const QUOTES = [
-  { q: 'PerfactWorks built our CA firm website and automated our client tax filing workflows seamlessly.', n: 'Anil Choudhary', r: 'Chartered Accountant, ARS Financial Enterprises' },
-  { q: 'The automated pipelines eliminated manual bottlenecks and gave us real-time visibility across our team’s work.', n: 'Giriraj Saboo', r: 'Founder and Director, SAS Aarthik Samadhan LLP' },
-  { q: 'It has helped us connect with donors worldwide and amplify our social mission.', n: 'Jyotsana Bora', r: 'Trustee and Founder, RGcare Foundation' },
+const SERVICES = [
+  { t: 'Website Development', d: 'Fast, search-ready websites written and designed for your business.', a: 'website', h: '/services/web-development', w: 2, c: '#d3f6f6' },
+  { t: 'Web Application Development', d: 'CRMs, portals and dashboards your team uses all day.', a: 'webapp', h: '/services/enterprise-systems', w: 1, c: '#dcebff' },
+  { t: 'Android & Mobile App Development', d: 'One app, published to both stores.', a: 'mobile', h: '/services/app-development', w: 1, c: '#d6f8ee' },
+  { t: 'UI/UX Design', d: 'Clickable screens you approve before we build.', a: 'uiux', h: '/services/ui-ux-design', w: 1, c: '#fff0dc' },
+  { t: 'AI Automation & Chatbots', d: 'Replies, calls and follow-ups that run themselves.', a: 'ai', h: '/services/ai-automation', w: 1, c: '#d3f6f6' },
+  { t: 'E-commerce Development', d: 'Online stores with payments, stock, delivery and invoices connected.', a: 'shop', h: '/services/ecommerce-development', w: 2, c: '#d6f8ee' },
+  { t: 'SEO & Digital Growth', d: 'Get found on Google by people already searching for what you sell.', a: 'seo', h: '/services/seo-services', w: 2, c: '#dcebff' },
+  { t: 'Graphic & Motion Design', d: 'Brand graphics, product videos and animation for your site and social pages.', a: 'motion', h: '/services/graphic-motion-design', w: 2, c: '#d3f6f6' },
 ]
+
+const WORK = [
+  { t: 'HRMS', s: 'Employee Management System', d: 'Attendance, leave and staff records in one place, synced with ESSL biometric machines. More than 300 people use it every day.', m: Hrms, bg: 'linear-gradient(135deg,#073c47,#0b7f86)', dark: true },
+  { t: 'Saral Pooja', s: 'Online Pooja Booking Platform', d: 'Families choose a ceremony, a date and a pandit, then confirm from their phone.', m: Pooja, bg: 'linear-gradient(135deg,#ffe9cc,#ffd9ae)', dark: false },
+  { t: 'Passalk', s: 'Social Networking Application', d: 'A React Native Android app with profiles, nearby people and live messaging.', m: Passalk, bg: 'linear-gradient(135deg,#1f3fb8,#3f8cff)', dark: true },
+  { t: 'MyCashBridge', s: 'Financial Web Platform', d: 'Loan comparison and enquiries, with layered protection against bots and spam.', m: Cash, bg: 'linear-gradient(135deg,#c9f4f7,#a5e9f0)', dark: false },
+  { t: 'RG Care', s: 'Foundation Website', d: 'A donation and volunteer portal that lets supporters act in a minute.', m: Care, bg: 'linear-gradient(135deg,#0f5b4b,#1f9a7c)', dark: true },
+  { t: 'AI Voice Automation', s: 'Calls that answer and follow up', d: 'An AI agent phones new leads, talks naturally and saves the outcome for your team.', m: Voice, bg: 'linear-gradient(135deg,#05222b,#0a5560)', dark: true },
+]
+
+const WHY = [
+  ['Creative Design Approach', 'Every site starts from your business, not a theme.', 'M4 20l4-1L19 8l-3-3L5 16l-1 4Zm10-13 3 3'],
+  ['Modern Technology Stack', 'The same tools behind the products you use daily.', 'M8 7l-5 5 5 5m8-10 5 5-5 5M13.5 5l-3 14'],
+  ['Scalable Solutions', 'Start small. Add users and features without a rebuild.', 'M4 20V14m5.5 6V10M15 20V7m5 13V3'],
+  ['AI-Powered Development', 'AI speeds up our work and runs inside your product.', 'M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Zm6.5 12 .8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z'],
+  ['Business-Focused Solutions', 'We build for enquiries, sales and hours saved.', 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0-4a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0-4a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z'],
+  ['Ongoing Technical Support', 'We stay after launch for fixes, updates and hosting.', 'M4 14v-2a8 8 0 0 1 16 0v2M4 14v3a2 2 0 0 0 3 0v-3a2 2 0 0 0-3 0Zm13 0v3a2 2 0 0 0 3 0v-3a2 2 0 0 0-3 0Zm1.5 4.5c0 2-2 2.5-4.5 2.5'],
+] as const
+
+const STEPS = [
+  ['Discover', 'A free 30-minute call about your business and what you need.'],
+  ['Plan', 'Scope, timeline and a fixed price in writing within 48 hours.'],
+  ['Design', 'Clickable screens. You approve them before we code.'],
+  ['Develop', 'A working link to try every two weeks.'],
+  ['Launch', 'We put it live, test it and hand you the logins.'],
+  ['Grow', 'Support, new features and SEO as you need them.'],
+] as const
 
 export default function Home() {
   const faq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQS.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }
+  const live = PROJECTS.filter((p) => p.u)
   return (
-    <div className="bg-white text-slate-800">
-      <Header tone="petrol" />
+    <div className="home">
+      <Header tone="glass" />
       <main>
-        <section className="overflow-clip bg-petrol text-white">
-          <div className="shell grid grid-cols-1 items-center gap-12 pb-16 pt-8 lg:grid-cols-[1fr_1.05fr] lg:gap-10 lg:pb-20 lg:pt-10">
-            <div>
-              <h1 className="wide text-[clamp(38px,5.1vw,68px)] font-extrabold leading-[1.02] text-balance">Get more customers. Answer every one.</h1>
-              <p className="mt-6 max-w-[46ch] text-lg leading-relaxed text-white/90 sm:text-xl">We build the website that brings enquiries in, and the CRM, WhatsApp automation and AI calling that turn them into sales.</p>
+        <section className="hero">
+          <div className="aurora" aria-hidden="true"><i /><i /><i /></div>
+          <div className="shell-w relative grid items-center gap-2 pb-14 pt-[112px] lg:min-h-[min(100svh,940px)] lg:grid-cols-[1fr_1.06fr] lg:gap-0 lg:pb-10 lg:pt-24">
+            <div className="hero-copy relative z-10">
+              <p className="inline-flex items-center gap-2.5 rounded-full border border-white bg-white/60 py-2 pl-3 pr-4 text-[15px] font-semibold text-deep"><span className="ping" aria-hidden="true" />Available for New Projects</p>
+              <h1 className="big mt-6 text-[clamp(35px,4.55vw,74px)] uppercase leading-[.98]"><span className="ln"><span>We turn</span></span> <span className="ln"><span>your ideas into</span></span> <span className="ln"><span>digital</span></span> <span className="ln"><span>experiences.</span></span></h1>
+              <p className="mt-6 max-w-[46ch] text-lg leading-relaxed text-slate-700 sm:text-xl">We design, develop, and automate digital experiences that help businesses grow, stand out, and move faster.</p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <a href="#contact" className="btn btn-white">Book a free 30-minute call</a>
-                <a href={waLink('Hi PerfactWorks, I would like to discuss a project.')} target="_blank" rel="noopener" className="btn btn-line">Chat on WhatsApp</a>
+                <a href="#contact" data-magnet className="glow">Start Your Project</a>
+                <a href="#work" data-magnet className="ghost">Explore Our Work</a>
               </div>
-              <p className="mt-6 text-white/85">30+ projects delivered for clients in India and the US.</p>
             </div>
-            <LeadFlow />
+            <Hero3D />
           </div>
         </section>
 
-        <section id="work" className="scroll-mt-6 py-16 sm:py-24">
-          <div className="shell">
-            <h2 className="wide max-w-3xl text-[clamp(30px,4vw,50px)] font-extrabold leading-[1.06] text-deep">Real businesses use what we build</h2>
-            <p className="mt-4 max-w-2xl text-lg text-slate-600">These three are live now. Open them and try them.</p>
-            <LiveProjects />
-          </div>
+        <section className="shell-w relative z-10 -mt-2 pb-6">
+          <Link href="/chemists" className="glassy group grid gap-4 rounded-[28px] p-6 sm:p-8 md:grid-cols-[1fr_auto] md:items-center md:gap-10">
+            <span><b className="big block text-[clamp(21px,2.1vw,30px)] leading-tight">Chemists and pharma companies: website, stock and billing in one system</b><span className="mt-2 block max-w-[78ch] text-slate-700">Uttar Pradesh has told retail pharmacies to run a public website since 1 November 2026. Try our working demo and see the checklist.</span></span>
+            <span className="ghost justify-self-start">Open the demo</span>
+          </Link>
         </section>
 
-        <section className="lazy bg-[#e3f1f2] py-16 sm:py-24">
-          <div className="shell">
-            <OtherProjects />
-          </div>
-        </section>
-
-        <section id="samples" className="lazy py-16 sm:py-24">
-          <div className="shell">
-            <h2 className="wide max-w-3xl text-[clamp(30px,4vw,50px)] font-extrabold leading-[1.06] text-deep">What we would build for your business</h2>
-            <p className="mt-4 max-w-2xl text-lg text-slate-600">Eight sample websites you can open and use. The businesses are made up, so you can see the style and features before you talk to us.</p>
-            <div className="-mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 sm:overflow-visible sm:px-0 lg:grid-cols-4">
-              {SAMPLES.map((s) => (
-                <Link key={s.slug} href={`/samples/${s.slug}`} prefetch={false} className="group block w-[82%] flex-none snap-center sm:w-auto">
-                  <div className="sample-shot border border-slate-200"><Image src={`/images/sample-${s.slug}.webp`} alt={`Sample ${s.industry} website`} width={800} height={520} sizes="(min-width:1024px) 290px, (min-width:640px) 50vw, 100vw" className="w-full" /></div>
-                  <h3 className="mt-4 text-xl font-bold text-deep group-hover:underline">{s.industry}</h3>
-                  <p className="mt-1 text-slate-700">{s.does}</p>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section id="prices" className="lazy scroll-mt-6 bg-[#f3f7f8] py-16 sm:py-24">
-          <div className="shell">
-            <div className="flex flex-wrap items-end justify-between gap-5">
-              <h2 className="wide text-[clamp(30px,4vw,50px)] font-extrabold leading-[1.06] text-deep">Starting prices</h2>
-              <CurrencyToggle className="min-h-[44px] font-semibold text-petrol underline underline-offset-4" />
-            </div>
-            <i className="grow mt-8 block h-[3px] bg-lead" aria-hidden="true" />
-            <ul>
-              {PRICING.map((p) => (
-                <li key={p.t} className="border-b border-slate-300">
-                  <Link href={p.start} className="group grid gap-x-8 gap-y-1 py-5 md:grid-cols-[270px_1fr_110px_170px] md:items-baseline">
-                    <span className="text-lg font-bold text-deep group-hover:underline">{p.t}</span>
-                    <span className="text-slate-700">{p.d}</span>
-                    <span className="text-slate-600">{p.time}</span>
-                    <span className="md:text-right"><span className="text-slate-600">from </span><b className="wide text-xl text-deep"><Price inr={p.inr} usd={p.usd} /></b>{p.per && <span className="block text-sm text-slate-600">{p.per}</span>}</span>
+        <section id="services" className="scroll-mt-20 py-20 sm:py-28">
+          <div className="shell-w">
+            <h2 data-words className="big max-w-[17ch] text-[clamp(34px,5vw,72px)] leading-none">Everything your business needs online</h2>
+            <div data-deck className="mt-12 grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+              {SERVICES.map((s) => (
+                <div key={s.t} className={`tilt-box ${s.w === 2 ? 'sm:col-span-2' : ''}`}>
+                  <Link href={s.h} data-tilt className={`svc group ${s.w === 2 ? 'wide2' : ''}`} style={{ ['--bg' as string]: s.c }}>
+                    <Image src={`/images/art/${s.a}.webp`} alt="" width={560} height={485} className="art" />
+                    <span className="txt"><h3 className="text-[22px] font-bold leading-tight text-deep">{s.t}</h3><span className="mt-2 block text-slate-700">{s.d}</span><span className="mt-4 inline-flex items-center gap-2 font-bold text-petrol">Explore service<svg viewBox="0 0 24 24" width="18" aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1.5"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg></span></span>
                   </Link>
-                </li>
+                </div>
               ))}
-            </ul>
-            <p className="mt-5 text-slate-700">Need something else built or automated? If it runs on a computer, <a href="#contact" className="font-semibold text-petrol underline underline-offset-4">ask us</a>.</p>
-          </div>
-        </section>
-
-        <section className="lazy py-16 sm:py-24">
-          <div className="shell grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
-            <div>
-              {FOUNDER.photo && <Image src={FOUNDER.photo} alt={FOUNDER.name} width={440} height={520} className="mb-7 w-full max-w-[340px] rounded-lg" />}
-              <h2 className="wide text-[clamp(28px,3.4vw,42px)] font-extrabold leading-[1.08] text-deep">You talk to the person who builds it</h2>
-              <p className="mt-5 text-lg leading-relaxed text-slate-700">I’m {FOUNDER.name}, and I run PerfactWorks. I’m on your first call, I write your quote, and I stay responsible for the work after launch. No account managers in between.</p>
-              <p className="mt-5 text-slate-700"><b className="text-deep">{FOUNDER.name}</b><br />{FOUNDER.role}<br /><a href={FOUNDER.github} target="_blank" rel="noopener" className="font-semibold text-petrol underline underline-offset-4">See my code on GitHub</a></p>
-            </div>
-            <dl className="border-t border-slate-300">
-              {PROMISES.map(([t, d]) => <div key={t} className="border-b border-slate-300 py-5"><dt className="text-xl font-bold text-deep">{t}</dt><dd className="mt-1 text-slate-700">{d}</dd></div>)}
-            </dl>
-          </div>
-        </section>
-
-        <section className="lazy bg-petrol py-16 text-white sm:py-24">
-          <div className="shell">
-            <h2 className="wide text-[clamp(28px,3.4vw,42px)] font-extrabold">What clients say</h2>
-            <div className="mt-10 grid gap-10 lg:grid-cols-3">
-              {QUOTES.map((x) => <figure key={x.n}><blockquote className="text-xl leading-snug">“{x.q}”</blockquote><figcaption className="mt-5 border-t border-white/30 pt-4"><b>{x.n}</b><br /><span className="text-white/85">{x.r}</span></figcaption></figure>)}
             </div>
           </div>
         </section>
 
-        <section className="lazy py-16 sm:py-24">
-          <div className="shell grid gap-14 lg:grid-cols-2 lg:gap-20">
-            <div>
-              <h2 className="wide text-[clamp(28px,3.4vw,42px)] font-extrabold text-deep">How it works</h2>
-              <ol className="mt-7 space-y-6">
-                {PROCESS.map((p, i) => <li key={p.t} className="grid grid-cols-[36px_1fr] gap-3"><span className="wide text-2xl font-extrabold text-petrol">{i + 1}</span><div><h3 className="text-lg font-bold text-deep">{p.t}</h3><p className="mt-0.5 text-slate-700">{p.d}</p></div></li>)}
-              </ol>
+        <section id="work" className="scroll-mt-20 pb-20 sm:pb-28">
+          <div className="shell-w">
+            <h2 data-words className="big max-w-[16ch] text-[clamp(34px,5vw,72px)] leading-none">Work people use every day</h2>
+            <div data-stack className="mt-12 space-y-5 lg:space-y-[12vh]">
+              {WORK.map(({ m: M, ...w }) => (
+                <article key={w.t} className="case-wrap">
+                  <div className={`case ${w.dark ? 'text-white' : 'text-deep'}`} style={{ background: w.bg }}>
+                    <div className="case-txt"><h3 className="big text-[clamp(34px,4.4vw,66px)] leading-none">{w.t}</h3><p className="mt-3 text-lg font-bold sm:text-xl">{w.s}</p><p className="mt-4 max-w-[40ch] text-[17px] leading-relaxed">{w.d}</p><a href={waLink(`Hi PerfactWorks, I would like to see how you built ${w.t}.`)} target="_blank" rel="noopener" className="mt-7 inline-flex min-h-[44px] items-center font-bold underline decoration-2 underline-offset-[6px]">Ask about this project</a></div>
+                    <div className="case-art" aria-hidden="true"><M /></div>
+                  </div>
+                </article>
+              ))}
             </div>
-            <div>
-              <h2 className="wide text-[clamp(28px,3.4vw,42px)] font-extrabold text-deep">Common questions</h2>
-              <div className="mt-5 divide-y divide-slate-300">
-                {FAQS.map((f) => <details key={f.q} className="py-4"><summary className="cursor-pointer text-lg font-semibold text-deep">{f.q}</summary><p className="mt-2 text-slate-700">{f.a}</p></details>)}
+            <p className="mt-6 text-slate-700">Screens above are illustrations with sample data, because client systems hold private information.</p>
+            <h3 className="big mt-20 text-[clamp(26px,3vw,42px)]">Live right now. Open them and try them.</h3>
+            <div data-deck className="livegrid mt-8 grid gap-5 md:grid-cols-3">
+              {live.map((p) => (
+                <a key={p.t} href={p.u} target="_blank" rel="noopener" className="livecard group"><span className="shot"><Image src={p.img!} alt={`${p.t} website`} width={1000} height={601} sizes="(min-width:768px) 420px, 100vw" className="w-full" /></span><span className="block p-5"><b className="text-xl text-deep">{p.t}</b><span className="mt-1 block text-slate-700">{p.d}</span><span className="mt-3 block font-bold text-petrol underline underline-offset-4">Visit {p.u!.replace('https://', '')}</span></span></a>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="night">
+          <div className="aurora dark" aria-hidden="true"><i /><i /></div>
+          <div className="shell-w relative py-20 sm:py-28">
+            <div className="grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
+              <div className="lg:sticky lg:top-28 lg:self-start">
+                <h2 data-words className="big text-[clamp(34px,5vw,72px)] leading-none">Why businesses choose us</h2>
+                <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-8">
+                  <div><dd className="big text-[clamp(46px,5.4vw,80px)] leading-none text-[#6ff0d8]"><span data-count="30">30</span>+</dd><dt className="mt-2 text-white/85">projects delivered</dt></div>
+                  <div><dd className="big text-[clamp(46px,5.4vw,80px)] leading-none text-[#6ff0d8]"><span data-count="300">300</span>+</dd><dt className="mt-2 text-white/85">daily users on one HR system</dt></div>
+                  <div><dd className="big text-[clamp(46px,5.4vw,80px)] leading-none text-[#6ff0d8]"><span data-count="48">48</span> h</dd><dt className="mt-2 text-white/85">to a fixed written quote</dt></div>
+                  <div><dd className="big text-[clamp(46px,5.4vw,80px)] leading-none text-[#6ff0d8]"><span data-count="100">100</span>%</dd><dt className="mt-2 text-white/85">of the code is yours</dt></div>
+                </dl>
               </div>
-            </div>
-          </div>
-        </section>
-
-        <section id="contact" className="scroll-mt-6 bg-[#e3f1f2] py-16 sm:py-24">
-          <div className="shell grid items-start gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
-            <div>
-              <h2 className="wide text-[clamp(30px,4vw,50px)] font-extrabold leading-[1.06] text-deep">Tell us what you need</h2>
-              <p className="mt-4 text-lg text-slate-700">A rough idea is enough. We reply within one working day.</p>
-              <ul className="mt-7 space-y-2 text-lg font-semibold text-deep">
-                <li><a className="underline underline-offset-4" href={waLink('Hi PerfactWorks, I would like to discuss a project.')} target="_blank" rel="noopener">WhatsApp {CONTACT.phone}</a></li>
-                <li><a className="underline underline-offset-4" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
+              <ul data-deck className="grid gap-4 sm:grid-cols-2">
+                {WHY.map(([t, d, p], i) => <li key={t} className={`why ${i % 2 ? 'sm:translate-y-10' : ''}`}><span className="ico"><svg viewBox="0 0 24 24" width="28" aria-hidden="true"><path d={p} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" pathLength={1} /></svg></span><h3 className="mt-6 text-xl font-bold">{t}</h3><p className="mt-2 text-white/85">{d}</p></li>)}
               </ul>
             </div>
-            <div data-lead-form className="relative overflow-hidden rounded-xl bg-white p-5 sm:p-8"><LeadForm /></div>
+          </div>
+        </section>
+
+        <section id="process" className="scroll-mt-20 overflow-clip py-20 sm:py-28">
+          <div className="shell-w">
+            <h2 data-words className="big max-w-[16ch] text-[clamp(34px,5vw,72px)] leading-none">From first call to growing business</h2>
+            <ol data-timeline className="timeline mt-14">
+              {STEPS.map(([t, d], i) => <li key={t} data-step className="on"><span className="node" aria-hidden="true" /><span className="big num">0{i + 1}</span><h3 className="text-2xl font-bold text-deep">{t}</h3><p className="mt-1.5 text-slate-700">{d}</p></li>)}
+            </ol>
+          </div>
+        </section>
+
+        <section id="technology" className="scroll-mt-20 pb-20 sm:pb-28">
+          <div className="shell-w">
+            <div className="techwrap">
+              <h2 data-words className="big max-w-[18ch] text-[clamp(32px,4.4vw,62px)] leading-none">The right tool for each job</h2>
+              <p className="mt-4 max-w-[52ch] text-lg text-slate-700">Pick one to see what we use it for.</p>
+              <TechMap />
+            </div>
+          </div>
+        </section>
+
+        <section id="samples" className="scroll-mt-20 overflow-clip pb-20 sm:pb-28">
+          <div className="shell-w flex flex-wrap items-end justify-between gap-6"><h2 data-words className="big max-w-[16ch] text-[clamp(34px,5vw,72px)] leading-none">Try a website like yours</h2><Link href="/samples" data-magnet className="ghost">See all samples</Link></div>
+          <div className="reel" tabIndex={0} role="region" aria-label="Sample websites"><div className="reel-in">
+            {SAMPLES.map((s) => <Link key={s.slug} href={`/samples/${s.slug}`} prefetch={false} className="group block w-[300px] flex-none sm:w-[430px]"><span className="block overflow-hidden rounded-[22px] border border-white shadow-[0_24px_50px_-28px_rgba(6,60,72,.5)]"><Image src={`/images/sample-${s.slug}.webp`} alt={`Sample ${s.industry} website`} width={800} height={520} className="w-full transition-transform duration-500 group-hover:scale-105" /></span><b className="mt-4 block text-lg text-deep group-hover:underline">{s.industry}</b></Link>)}
+          </div></div>
+          <p className="shell-w mt-4 text-slate-700">Made-up businesses, so you can explore the style and features freely.</p>
+        </section>
+
+        <section className="pb-20 sm:pb-28"><div className="shell-w"><h2 data-words className="big mb-10 text-[clamp(34px,5vw,72px)] leading-none">What clients say</h2><Quotes /></div></section>
+
+        <section id="prices" className="scroll-mt-20 bg-white/65 py-20 sm:py-28">
+          <div className="shell-w grid gap-14 lg:grid-cols-[1.25fr_1fr] lg:gap-20">
+            <div>
+              <div className="flex flex-wrap items-end justify-between gap-4"><h2 data-words className="big text-[clamp(32px,4.2vw,58px)] leading-none">Starting prices</h2><CurrencyToggle className="min-h-[44px] font-bold text-petrol underline underline-offset-4" /></div>
+              <ul className="mt-8 border-t-2 border-petrol">{PRICING.map((p) => <li key={p.t} className="border-b border-petrol/20"><Link href={p.start} className="group grid grid-cols-[1fr_auto] items-baseline gap-x-6 py-4"><span className="text-lg font-bold text-deep group-hover:underline">{p.t}</span><b className="big text-xl"><Price inr={p.inr} usd={p.usd} /></b><span className="text-slate-700">{p.time}</span><span className="text-right text-sm text-slate-700">{p.per}</span></Link></li>)}</ul>
+            </div>
+            <div><h2 data-words className="big text-[clamp(28px,3.2vw,44px)] leading-none">Common questions</h2><div className="mt-7 divide-y divide-petrol/20">{FAQS.map((f) => <details key={f.q} className="faq py-4"><summary>{f.q}</summary><p className="mt-2 pr-6 text-slate-700">{f.a}</p></details>)}</div></div>
+          </div>
+        </section>
+
+        <section id="contact" className="night scroll-mt-6">
+          <div className="aurora dark" aria-hidden="true"><i /><i /></div>
+          <div className="shell-w relative grid items-center gap-12 py-20 sm:py-28 lg:grid-cols-[1fr_1fr] lg:gap-16">
+            <div>
+              <h2 data-words className="big text-[clamp(38px,5.4vw,84px)] uppercase leading-[.98]">Let’s build something amazing.</h2>
+              <p className="mt-6 max-w-[40ch] text-lg text-white/85">A rough idea is enough. We reply within one working day.</p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row"><a href={waLink('Hi PerfactWorks, I would like to discuss a project.')} target="_blank" rel="noopener" data-magnet className="glow">WhatsApp {CONTACT.phone}</a><a href={`mailto:${CONTACT.email}`} data-magnet className="ghost light">{CONTACT.email}</a></div>
+              <Image src="/images/art/ai.webp" alt="" width={560} height={485} data-drift="14" className="mt-10 hidden w-[340px] lg:block" />
+            </div>
+            <div data-lead-form className="relative overflow-hidden rounded-[32px] bg-white p-6 text-slate-900 shadow-[0_50px_100px_-40px_rgba(0,0,0,.7)] sm:p-9"><LeadForm cta="Let’s Talk About Your Project" /></div>
           </div>
         </section>
       </main>
       <Footer />
+      <Motion />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faq) }} />
     </div>
   )

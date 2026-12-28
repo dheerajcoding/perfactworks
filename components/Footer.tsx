@@ -3,7 +3,7 @@ import { Wordmark } from './Header'
 import { CONTACT, waLink } from './home/content'
 
 const COLS = [
-  ['Services', [['Websites and web apps', '/services/web-development'], ['Mobile apps', '/services/app-development'], ['CRM and business systems', '/services/enterprise-systems'], ['SaaS and MVPs', '/services/saas-mvp-development'], ['SEO', '/services/seo-services'], ['Video and motion', '/services/graphic-motion-design']]],
+  ['Services', [['For chemists and pharma', '/chemists'], ['Websites and web apps', '/services/web-development'], ['Mobile apps', '/services/app-development'], ['CRM and business systems', '/services/enterprise-systems'], ['SaaS and MVPs', '/services/saas-mvp-development'], ['UI/UX design', '/services/ui-ux-design'], ['AI automation and chatbots', '/services/ai-automation'], ['E-commerce', '/services/ecommerce-development'], ['SEO', '/services/seo-services'], ['Graphics and motion', '/services/graphic-motion-design']]],
   ['Company', [['About', '/about'], ['Case studies', '/case-studies'], ['Sample websites', '/samples'], ['How we work', '/process'], ['Student projects', '/students'], ['Contact', '/contact']]],
 ] as const
 
@@ -17,6 +17,8 @@ export default function Footer() {
           <ul className="mt-6 space-y-2">
             <li><a className="hover:underline" href={waLink('Hi PerfactWorks, I would like to discuss a project.')} target="_blank" rel="noopener">WhatsApp {CONTACT.phone}</a></li>
             <li><a className="hover:underline" href={`tel:+${CONTACT.whatsapp}`}>Call {CONTACT.phone}</a></li>
+            <li><a className="hover:underline" href="https://linkedin.com/in/dheerajkumar-fullstack" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a className="hover:underline" href="https://github.com/dheerajcoding" target="_blank" rel="noopener">GitHub</a></li>
             <li><a className="hover:underline" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
           </ul>
         </div>

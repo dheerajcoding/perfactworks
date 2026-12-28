@@ -32,7 +32,7 @@ export default async function SamplePage({ params }: Props) {
       <main><Site /></main>
       <section className="bg-deep py-16 text-white">
         <div className="shell">
-          <h2 className="wide max-w-2xl text-[clamp(28px,4vw,46px)] font-extrabold leading-[1.06]">Want one like this for your business?</h2>
+          <h2 className="wide max-w-2xl text-[clamp(28px,4vw,46px)] leading-[1.06]">Want one like this for your business?</h2>
           <p className="mt-4 max-w-xl text-lg text-white/90">We design it around your brand, photos and prices. We can also connect the work behind it: {s.extra.charAt(0).toLowerCase() + s.extra.slice(1)}</p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <Link href="/contact?service=website" className="btn btn-white">Book a free call</Link>

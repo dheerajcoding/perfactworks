@@ -76,6 +76,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.8,
     },
+    { url: `${baseUrl}/chemists`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.95 },
+    ...['ui-ux-design', 'ai-automation', 'ecommerce-development', 'graphic-motion-design'].map((p) => ({ url: `${baseUrl}/services/${p}`, lastModified: new Date(), changeFrequency: 'monthly' as const, priority: 0.9 })),
     { url: `${baseUrl}/samples`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
     { url: `${baseUrl}/privacy`, lastModified: new Date(), changeFrequency: 'yearly', priority: 0.3 },
     { url: `${baseUrl}/terms`, lastModified: new Date(), changeFrequency: 'yearly', priority: 0.3 },

@@ -46,7 +46,7 @@ export default async function StartPage({ params }: Props) {
               <h1 className="font-display text-[clamp(32px,5vw,54px)] font-semibold leading-[1.06] tracking-tight text-balance">{o.title}</h1>
               <p className="mt-5 max-w-[52ch] text-lg leading-relaxed text-slate-600">{o.body}</p>
               <p className="mt-6 text-lg"><strong className="text-2xl">From <Price inr={o.price.inr} usd={o.price.usd} /></strong> <span className="text-slate-600">· live in {o.price.time} · fixed quote before we start</span></p>
-              <a href="#book" className="mt-6 inline-flex h-12 w-full items-center justify-center rounded-xl bg-primary-700 px-6 font-semibold text-white sm:w-auto lg:hidden">Book my free call</a>
+              <a href="#book" className="mt-6 inline-flex h-12 w-full items-center justify-center rounded bg-primary-700 px-6 font-semibold text-white sm:w-auto lg:hidden">Book my free call</a>
               <ul className="mt-7 space-y-3">
                 {o.points.map((p) => (
                   <li key={p} className="flex gap-3 text-slate-800"><span className="font-bold text-primary-700" aria-hidden="true">✓</span>{p}</li>
@@ -58,7 +58,7 @@ export default async function StartPage({ params }: Props) {
                 ))}
               </dl>
             </div>
-            <div id="book" data-lead-form className="relative scroll-mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-teal-lg sm:p-8">
+            <div id="book" data-lead-form className="relative scroll-mt-6 overflow-hidden rounded border border-slate-200 bg-white p-5 shadow-teal-lg sm:p-8">
               <h2 className="mb-5 font-display text-2xl font-semibold">Book a free 30-minute call</h2>
               <LeadForm need={o.need} />
             </div>
@@ -106,7 +106,7 @@ export default async function StartPage({ params }: Props) {
         <section className="bg-primary-900 text-white">
           <div className="container-custom flex flex-col items-start justify-between gap-6 py-12 sm:flex-row sm:items-center">
             <p className="font-display text-2xl font-semibold">Get a fixed quote within 48 hours of your call.</p>
-            <a href="#book" className="inline-flex h-12 flex-none items-center rounded-xl bg-white px-6 font-semibold text-primary-900">Book my free call</a>
+            <a href="#book" className="inline-flex h-12 flex-none items-center rounded bg-white px-6 font-semibold text-primary-900">Book my free call</a>
           </div>
         </section>
       </main>
