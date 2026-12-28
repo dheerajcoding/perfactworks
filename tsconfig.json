@@ -36,6 +36,18 @@
     ".next/dev/types/**/*.ts"
   ],
   "exclude": [
-    "node_modules"
+    "node_modules",
+    "components/home/Background.tsx",
+    "components/home/CodeWorld.jsx",
+    "components/home/DecodeText.tsx",
+    "components/home/Estimator.tsx",
+    "components/home/Extras.tsx",
+    "components/home/HomeNav.tsx",
+    "components/home/PipelineConsole.tsx",
+    "components/home/Scene3D.jsx",
+    "components/home/ScrollDirector.tsx",
+    "components/home/store.js",
+    "components/home/Work.tsx",
+    "components/home/World.jsx"
   ]
 }

@@ -113,7 +113,8 @@ export default function SeoServicesPage() {
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/images/hero-tech-3d.png"
+                    loading="lazy"
+                    src="/images/hero-tech-3d.webp"
                     alt="Search Engine Optimization & Cloud Architecture 3D illustration"
                     className="w-full h-auto rounded-3xl object-contain drop-shadow-[0_20px_40px_rgba(20,184,166,0.25)]"
                   />
@@ -126,7 +127,7 @@ export default function SeoServicesPage() {
 
                   {/* Floating Badge 2 */}
                   <div className="absolute -bottom-3 right-2 bg-white/95 backdrop-blur-xl border border-primary-200 px-3.5 py-2 rounded-2xl shadow-teal-md flex items-center gap-2">
-                    <span className="text-xs font-bold text-slate-800">Rank #1 Strategy</span>
+                    <span className="text-xs font-bold text-slate-800">Search Strategy</span>
                   </div>
                 </motion.div>
               </motion.div>

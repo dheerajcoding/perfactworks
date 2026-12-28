@@ -20,7 +20,7 @@ const faqs = [
   {
     question: 'What is the cost of custom web application development?',
     answer:
-      'Project costs vary based on scope, complexity, and requirements. Simple MVPs start from $15,000-$25,000. Custom enterprise systems (HRMS, ERP, CRM) range from $30,000-$100,000+. We provide transparent, fixed-scope pricing after understanding your requirements. Book a free consultation for a detailed estimate.',
+      'Automations start around ₹15,000, CRMs around ₹60,000 and full web apps from ₹80,000. You get a fixed written quote within 48 hours of a free call, so you know the price before we start.',
   },
   {
     question: 'Do you provide ongoing support after project delivery?',

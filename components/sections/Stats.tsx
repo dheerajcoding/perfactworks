@@ -10,39 +10,39 @@ import SectionHeader from '../ui/SectionHeader'
 const stats = [
   {
     icon: Code2,
-    value: 15,
+    value: 30,
     suffix: '+',
     label: 'Projects Delivered',
-    description: 'High-performance web apps & mobile solutions',
+    description: 'CRMs, portals, automations and apps in production',
     accent: 'from-primary-500 to-tech-500',
-    percent: 85,
-  },
-  {
-    icon: TrendingUp,
-    value: 100,
-    suffix: '%',
-    label: 'Quality & Reliability',
-    description: 'Committed to clean architecture and zero debt',
-    accent: 'from-emerald-500 to-teal-500',
-    percent: 100,
-  },
-  {
-    icon: Users,
-    value: 10,
-    suffix: '+',
-    label: 'Happy Global Clients',
-    description: 'Long-term partnerships across India & worldwide',
-    accent: 'from-tech-500 to-blue-600',
     percent: 90,
   },
   {
+    icon: Users,
+    value: 300,
+    suffix: '+',
+    label: 'Daily Users on One System',
+    description: 'Enterprise HRMS with biometric attendance',
+    accent: 'from-emerald-500 to-teal-500',
+    percent: 80,
+  },
+  {
+    icon: TrendingUp,
+    value: 99,
+    suffix: '%+',
+    label: 'Production Uptime',
+    description: 'Monitored deployments on AWS and VPS',
+    accent: 'from-tech-500 to-blue-600',
+    percent: 99,
+  },
+  {
     icon: Award,
-    value: 95,
-    suffix: '%',
-    label: 'Client Satisfaction',
-    description: 'Verified positive feedback & referrals',
+    value: 10,
+    suffix: '+',
+    label: 'Clients in India & US',
+    description: 'Long-term partnerships and repeat work',
     accent: 'from-amber-500 to-primary-500',
-    percent: 95,
+    percent: 85,
   },
 ]
 
@@ -119,9 +119,6 @@ export default function Stats() {
                     >
                       <Icon className="w-6 h-6" />
                     </motion.div>
-                    <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-primary-50 text-primary-700 border border-primary-200">
-                      Verified
-                    </span>
                   </div>
 
                   {/* Counter Value */}

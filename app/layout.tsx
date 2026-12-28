@@ -1,14 +1,16 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter } from 'next/font/google'
+// Fonts are self-hosted from npm (no Google Fonts request at build or at runtime)
+import localFont from 'next/font/local'
 import './globals.css'
+import Analytics from '@/components/Analytics'
+import WhatsAppFloat from '@/components/WhatsAppFloat'
 import SeoJsonLd from '@/components/SeoJsonLd'
 import { generateOrganizationSchema, generateWebsiteSchema, generateCoreServiceSchemas, SITE_NAME } from '@/lib/seo'
 
-const inter = Inter({
-  subsets: ['latin'],
-  display: 'swap',
-  preload: true,
-})
+const mona = localFont({ src: './fonts/mona.woff2', weight: '400 800', variable: '--font-mona', display: 'swap', declarations: [{ prop: 'font-stretch', value: '100% 125%' }] })
+
+// Runs before the page paints, so visitors never see prices flip: India sees rupees, everyone else dollars
+const currencyScript = `try{var c=localStorage.getItem('pw_cur');if(!c)c=/Kolkata|Calcutta/.test(Intl.DateTimeFormat().resolvedOptions().timeZone)?'inr':'usd';document.documentElement.dataset.cur=c}catch(e){}`
 
 export const metadata: Metadata = {
   title: 'PerfactWorks | Web, App & SEO Development Company',
@@ -19,9 +21,9 @@ export const metadata: Metadata = {
   publisher: SITE_NAME,
   metadataBase: new URL('https://perfactworks.com'),
   icons: {
-    icon: '/images/logo.png',
-    shortcut: '/images/logo.png',
-    apple: '/images/logo.png',
+    icon: '/icon.png',
+    shortcut: '/icon.png',
+    apple: '/icon.png',
   },
   alternates: {
     canonical: '/',
@@ -59,9 +61,8 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  verification: {
-    google: 'your-google-verification-code',
-  },
+  // Add your real Search Console token here once you have it:
+  // verification: { google: 'PASTE-TOKEN-FROM-SEARCH-CONSOLE' },
 }
 
 export const viewport: Viewport = {
@@ -79,15 +80,13 @@ export default function RootLayout({
   const serviceSchemas = generateCoreServiceSchemas()
 
   return (
-    <html lang="en" className="scroll-smooth">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
-      </head>
-      <body className={`${inter.className} overflow-x-hidden bg-white text-slate-900 antialiased`}>
+    <html lang="en" data-cur="inr" suppressHydrationWarning className={`scroll-smooth ${mona.variable}`}>
+      <body className="font-sans overflow-x-hidden bg-white text-slate-900 antialiased">
+        <script dangerouslySetInnerHTML={{ __html: currencyScript }} />
         <SeoJsonLd data={[organizationSchema, websiteSchema, ...serviceSchemas]} />
         {children}
+        <WhatsAppFloat />
+        <Analytics />
       </body>
     </html>
   )

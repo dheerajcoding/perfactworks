@@ -120,7 +120,8 @@ export default function AppDevelopmentPage() {
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/images/service-mobile-app.jpg"
+                    loading="lazy"
+                    src="/images/service-mobile-app.webp"
                     alt="Mobile App Development 3D Ecosystem"
                     className="w-full h-auto rounded-3xl object-contain drop-shadow-[0_20px_40px_rgba(20,184,166,0.25)] border border-primary-200/60"
                   />

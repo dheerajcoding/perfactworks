@@ -117,7 +117,7 @@ export default function HeroNew() {
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/images/hero-tech-3d.png"
+                src="/images/hero-tech-3d.webp"
                 alt="Web and App Technology Ecosystem"
                 fetchPriority="high"
                 className="w-full h-auto object-contain drop-shadow-[0_25px_35px_rgba(20,184,166,0.22)] transition-transform duration-500 group-hover:scale-105"

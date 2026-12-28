@@ -58,7 +58,8 @@ export default function WhyPerfactWorks() {
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/images/partnership-trust.jpg"
+                  loading="lazy"
+                  src="/images/partnership-trust.webp"
                   alt="Business partnership and technology contract agreement"
                   className="w-full h-auto object-cover rounded-3xl shadow-teal-lg border border-primary-200/80 transition-transform duration-500 group-hover:scale-[1.02]"
                 />

@@ -5,10 +5,27 @@ const config: Config = {
     './pages/**/*.{js,ts,jsx,tsx,mdx}',
     './components/**/*.{js,ts,jsx,tsx,mdx}',
     './app/**/*.{js,ts,jsx,tsx,mdx}',
+    // the earlier WebGL homepage, no longer used
+    '!./components/home/{Background.tsx,CodeWorld.jsx,DecodeText.tsx,Estimator.tsx,Extras.tsx,HomeNav.tsx,PipelineConsole.tsx,Scene3D.jsx,ScrollDirector.tsx,store.js,Work.tsx,World.jsx}',
   ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['var(--font-mona)', 'Rupee', 'system-ui', 'sans-serif'],
+        display: ['var(--font-mona)', 'Rupee', 'system-ui', 'sans-serif'],
+        mono: ['ui-monospace', 'monospace'],
+      },
       colors: {
+        petrol: '#075463',
+        deep: '#04333d',
+        lead: '#ff5a5f',
+        ink: '#050b0d',
+        panel: '#08161a',
+        snow: '#e9f5f3',
+        fog: '#9db4b1',
+        mint: '#5eead4',
+        coral: '#f2545b',
+        amber: '#ffb547',
         primary: {
           50: '#f0fdfa',
           100: '#ccfbf1',

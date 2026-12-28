@@ -124,7 +124,8 @@ export default function CTABanner() {
                 <div className="relative rounded-3xl overflow-hidden shadow-2xl border-2 border-white/30 bg-white/10 backdrop-blur-md p-2">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/images/contact-consultation.jpg"
+                    loading="lazy"
+                    src="/images/contact-consultation.webp"
                     alt="Schedule a technology consultation and start your project"
                     className="w-full h-auto rounded-2xl object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                   />

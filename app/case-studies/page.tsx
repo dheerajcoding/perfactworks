@@ -1,34 +1,27 @@
-'use client'
-
-import CaseStudies from '@/components/sections/CaseStudies'
-import Testimonials from '@/components/sections/Testimonials'
-import CTABanner from '@/components/sections/CTABanner'
+import Link from 'next/link'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
+import { LiveProjects, OtherProjects } from '@/components/home/Projects'
 
 export default function CaseStudiesPage() {
   return (
-    <>
+    <div className="bg-white text-slate-800">
       <Header />
-      <main className="overflow-hidden pt-28">
-        <section className="container mx-auto px-6 pt-4 pb-8">
-          <div className="max-w-3xl mx-auto text-center">
-            <span className="text-xs font-bold text-primary-700 uppercase tracking-widest bg-primary-50 px-3.5 py-1.5 rounded-full border border-primary-200 shadow-teal-sm inline-block mb-3">
-              Proven Track Record
-            </span>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-800 mb-4">
-              Client Deliverables & <span className="gradient-text">Case Studies</span>
-            </h1>
-            <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-              Real-world results from fintech portals, brand websites, workflow automations, and enterprise platforms delivered with zero compromises.
-            </p>
+      <main>
+        <section className="shell pb-20 pt-32">
+          <h1 className="wide max-w-4xl text-[clamp(34px,5vw,62px)] font-extrabold leading-[1.03] text-deep">Our work</h1>
+          <p className="mt-5 max-w-2xl text-lg text-slate-600">Start with these three. They are live, so you can judge them yourself.</p>
+          <LiveProjects />
+        </section>
+        <section className="bg-[#e3f1f2] py-20"><div className="shell"><OtherProjects /></div></section>
+        <section className="bg-petrol py-16 text-white">
+          <div className="shell flex flex-wrap items-center justify-between gap-6">
+            <p className="wide max-w-2xl text-3xl font-extrabold leading-tight">Tell us what you need, and get a fixed quote within 48 hours of your call.</p>
+            <Link href="/contact" className="btn btn-white">Book a free call</Link>
           </div>
         </section>
-        <CaseStudies />
-        <Testimonials />
-        <CTABanner />
       </main>
       <Footer />
-    </>
+    </div>
   )
 }

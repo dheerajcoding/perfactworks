@@ -325,3 +325,83 @@ img {
     scroll-behavior: auto !important;
   }
 }
+
+/* Rupee sign only (1 KB) */
+@font-face { font-family: Rupee; src: url(/rupee.woff2) format("woff2"); font-weight: 400 800; unicode-range: U+20B9; font-display: swap; }
+
+/* ─── Currency: both prices are in the page, CSS shows one ─── */
+html[data-cur="inr"] .cur-usd, html[data-cur="usd"] .cur-inr { display: none; }
+
+/* ─── Homepage ─── */
+.wide { font-stretch: 118%; letter-spacing: -0.022em; }
+.shell { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: 20px; }
+@media (min-width: 768px) { .shell { padding-inline: 32px; } }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding-inline: 22px; border-radius: 10px; font-weight: 650; white-space: nowrap; transition: background-color .15s, color .15s; }
+.btn-white { background: #fff; color: #04333d; } .btn-white:hover { background: #d5f3f2; }
+.btn-line { border: 1.5px solid rgb(255 255 255 / .45); color: #fff; } .btn-line:hover { background: rgb(255 255 255 / .1); }
+.btn-petrol { background: #075463; color: #fff; } .btn-petrol:hover { background: #04333d; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #ff5a5f; outline-offset: 3px; border-radius: 4px; }
+
+/* The 3D lead journey. Plain CSS transforms: no WebGL, no 3D library. */
+.flow { position: relative; height: 520px; perspective: 1500px; perspective-origin: 40% 40%; }
+.flow-stage { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(9deg) rotateY(calc(-21deg + var(--rx, 0) * 7deg)) rotateX(calc(var(--ry, 0) * -5deg)); transition: transform .4s ease-out; }
+.flow-card { position: absolute; width: 290px; border-radius: 12px; background: #fff; color: #12282d; padding: 14px 16px; opacity: .5; box-shadow: -18px 26px 40px rgb(2 32 39 / .38); transform: translateZ(var(--z)); transition: transform .5s cubic-bezier(.2,.8,.2,1), opacity .35s; }
+.flow-card[data-on="true"] { opacity: 1; }
+.sample-shot { overflow: hidden; border-radius: 8px; } .sample-shot img { transition: transform .5s cubic-bezier(.2,.8,.2,1); } a:hover > .sample-shot img { transform: scale(1.05); }
+.flow-card[data-now="true"] { transform: translateZ(calc(var(--z) + 80px)); }
+.flow-card:nth-child(1) { left: 0; top: 0; --z: -90px; }
+.flow-card:nth-child(2) { left: 90px; top: 118px; --z: -20px; }
+.flow-card:nth-child(3) { left: 180px; top: 246px; --z: 50px; }
+.flow-card:nth-child(4) { left: 270px; top: 392px; --z: 120px; }
+.flow-dot { width: 10px; height: 10px; flex: none; border-radius: 99px; background: #cbd8da; transition: background-color .3s, box-shadow .3s; }
+[data-on="true"] > .flow-top > .flow-dot { background: #ff5a5f; }
+[data-now="true"] > .flow-top > .flow-dot { box-shadow: 0 0 0 6px rgb(255 90 95 / .25); }
+@media (max-width: 1023px) {
+  .flow { height: 500px; max-width: 480px; margin-inline: auto; }
+  .flow-card { width: min(270px, 74vw); }
+  .flow-card:nth-child(2) { left: 6%; } .flow-card:nth-child(3) { left: 13%; } .flow-card:nth-child(4) { left: 19%; }
+  .flow-stage { transform: rotateX(7deg) rotateY(-13deg); }
+  .flow-card { --z: 0px !important; } .flow-card[data-now="true"] { transform: translateZ(40px); }
+}
+/* ─── Motion: CSS only, so it never blocks the page. Off for people who ask for less motion. ─── */
+@media (prefers-reduced-motion: no-preference) {
+  .flow-card { animation: flow-in .9s cubic-bezier(.16,1,.3,1) backwards; }
+  .flow-card:nth-child(1) { animation-delay: .1s; } .flow-card:nth-child(2) { animation-delay: .22s; } .flow-card:nth-child(3) { animation-delay: .34s; } .flow-card:nth-child(4) { animation-delay: .46s; }
+  .flow-stage { animation: sway 11s ease-in-out infinite; }
+  .flow[data-paused="true"] .flow-stage { animation-play-state: paused; }
+  /* Screens lie back in 3D and stand up as you scroll to them */
+  @supports (animation-timeline: view()) {
+    .stand { transform-origin: 50% 100%; animation: stand linear both; animation-timeline: view(); animation-range: entry 0% cover 34%; }
+    .slide { animation: slide linear both; animation-timeline: view(); animation-range: entry 0% entry 95%; }
+    .grow { transform-origin: 0 50%; animation: grow linear both; animation-timeline: view(); animation-range: entry 0% cover 25%; }
+  }
+  .m-float { animation: m-float 5s ease-in-out infinite alternate; }
+  .m-pulse { animation: m-pulse 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .m-blink { animation: m-blink 4s infinite; transform-box: fill-box; transform-origin: center; }
+  .m-window { animation: m-window 9s steps(1) infinite; }
+  .m-hop { animation: m-hop 3.4s cubic-bezier(.3,0,.3,1) infinite; }
+  .m-steam { animation: m-steam 3s ease-in-out infinite; }
+  .m-swing { animation: m-swing 5s ease-in-out infinite alternate; transform-origin: 260px 0; }
+  .m-rain { animation: m-rain 1.3s linear infinite; }
+  .m-dash { animation: m-dash .9s linear infinite; }
+  .m-drive { animation: m-drive 1.1s ease-in-out infinite alternate; }
+}
+@keyframes flow-in { from { transform: translate3d(140px, -60px, -900px) rotateY(50deg); opacity: 0; } }
+@keyframes sway { 0%, 100% { translate: 0 0; rotate: 0 1 0 0deg; } 50% { translate: 0 -10px; rotate: 0 1 0 7deg; } }
+@keyframes stand { from { transform: perspective(1200px) rotateX(38deg) scale(.88); } to { transform: perspective(1200px) rotateX(0) scale(1); } }
+@keyframes slide { from { transform: translateX(var(--from, 60px)); } to { transform: none; } }
+@keyframes grow { from { transform: scaleX(0); } to { transform: none; } }
+@keyframes m-float { from { transform: translateY(-13px) rotate(-5deg); } to { transform: translateY(13px) rotate(6deg); } }
+@keyframes m-pulse { 50% { transform: scale(1.1); } }
+@keyframes m-blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
+@keyframes m-window { 0%, 100% { fill: #7d3b27; } 45% { fill: #ffe2a0; } }
+@keyframes m-hop { 0%, 24%, 100% { transform: none; } 12% { transform: translateY(-9px); } }
+@keyframes m-steam { 0% { opacity: 0; transform: translateY(14px); } 45% { opacity: .85; } 100% { opacity: 0; transform: translateY(-22px); } }
+@keyframes m-swing { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+@keyframes m-rain { from { transform: translate(18px, -70px); opacity: 0; } 25% { opacity: 1; } to { transform: translate(-75px, 280px); opacity: .5; } }
+@keyframes m-dash { to { stroke-dashoffset: 64; } }
+@keyframes m-drive { from { transform: translateY(0); } to { transform: translateY(-4px); } }
+
+/* Off-screen sections cost nothing until you reach them */
+.lazy { content-visibility: auto; contain-intrinsic-size: auto 800px; }
+@media (prefers-reduced-motion: reduce) { .flow-stage, .flow-card { transition: none; } }

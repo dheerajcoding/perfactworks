@@ -6,7 +6,7 @@ import { ChevronLeft, ChevronRight, Quote } from 'lucide-react'
 import Section from '../ui/Section'
 import SectionHeader from '../ui/SectionHeader'
 
-const testimonials = [
+export const testimonials = [
   {
     quote: "PerfactWorks built our financial portal 'mycashbridge' (similar to PaisaBazaar) with end-to-end encryption, strict KYC compliance, and automated loan comparison algorithms. The security architecture and smooth UI have earned our users' and banking partners' absolute trust.",
     author: "Vishal Bora",
@@ -129,23 +129,6 @@ export default function Testimonials() {
                 className="absolute inset-0 bg-gradient-to-br from-primary-50/50 via-white to-tech-50/50 bg-[length:200%_200%]"
               />
 
-              {/* Verified Badge */}
-              <motion.div
-                initial={{ scale: 0, rotate: -180 }}
-                animate={{ scale: 1, rotate: 0 }}
-                transition={{ delay: 0.3, type: "spring", stiffness: 200 }}
-                className="absolute top-6 right-6 flex items-center gap-1.5 px-3 py-1.5 bg-primary-50 border border-primary-200 rounded-full z-10"
-              >
-                <motion.span
-                  animate={{ scale: [1, 1.2, 1] }}
-                  transition={{ duration: 2, repeat: Infinity }}
-                  className="text-primary-500 text-xs font-bold"
-                >
-                  ✓
-                </motion.span>
-                <span className="text-xs font-semibold text-primary-600">Verified Client</span>
-              </motion.div>
-
               {/* Quote Icon */}
               <motion.div
                 initial={{ scale: 0, rotate: -90 }}
@@ -176,11 +159,11 @@ export default function Testimonials() {
                       duration: 0.25,
                       delay: 0.4 + (i * 0.025),
                     }}
-                    className="inline-block mr-[0.3em]"
+                    className="inline-block"
                   >
                     {word}
                   </motion.span>
-                ))}
+                )).flatMap((el, i) => (i === 0 ? [el] : [' ', el]))}
                 <motion.span
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}

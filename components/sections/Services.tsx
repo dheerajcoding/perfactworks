@@ -29,7 +29,7 @@ const showcaseServices = [
     category: 'Full-Stack Web Development',
     title: 'Modern Web Apps & Cloud Systems',
     tagline: 'Lightning-fast React, Next.js & Node.js platforms engineered for scale.',
-    image: '/images/service-cloud-platform.jpg',
+    image: '/images/service-cloud-platform.webp',
     stats: [
       { label: 'Core Web Vitals', value: '99/100' },
       { label: 'API Response', value: '< 85ms' },
@@ -57,10 +57,10 @@ const showcaseServices = [
     category: 'Mobile App Development',
     title: 'Native & Cross-Platform Mobile Apps',
     tagline: 'Smooth 60 FPS iOS & Android applications with offline-first sync.',
-    image: '/images/service-mobile-app.jpg',
+    image: '/images/service-mobile-app.webp',
     stats: [
       { label: 'Framerate', value: '60 FPS' },
-      { label: 'Store Approval', value: '100%' },
+      { label: 'Store Launch', value: 'Included' },
       { label: 'Platforms', value: 'iOS + Android' },
     ],
     features: [
@@ -84,10 +84,10 @@ const showcaseServices = [
     icon: Rocket,
     category: 'SaaS & MVP Engineering',
     title: 'Rapid Startup MVP & Scalable SaaS',
-    tagline: 'Go from concept to production-ready market launch in 4 to 6 weeks.',
-    image: '/images/service-web-saas.png',
+    tagline: 'Go from concept to production-ready market launch in 6 to 8 weeks.',
+    image: '/images/service-web-saas.webp',
     stats: [
-      { label: 'Delivery Time', value: '4-6 Wks' },
+      { label: 'Delivery Time', value: '6-8 Wks' },
       { label: 'Multi-Tenant', value: 'Included' },
       { label: 'Stripe / Billing', value: 'Ready' },
     ],
@@ -100,7 +100,7 @@ const showcaseServices = [
     problem: 'Burning runway with slow development and over-engineered tech stacks.',
     solution: 'Lean, robust, modular architecture that validates fast and scales effortlessly.',
     badges: [
-      { text: '4-Week Delivery', icon: Rocket, position: 'top-left' },
+      { text: '6–8 Week Delivery', icon: Rocket, position: 'top-left' },
       { text: 'Stripe Subscriptions', icon: CheckCircle2, position: 'bottom-right' },
     ],
     href: '/services/saas-mvp-development',
@@ -113,10 +113,10 @@ const showcaseServices = [
     category: 'Custom Business Systems',
     title: 'Enterprise HRMS, ERP & CRM Portals',
     tagline: 'Custom internal tools that eliminate manual busywork and streamline operations.',
-    image: '/images/service-enterprise-systems.png',
+    image: '/images/service-enterprise-systems.webp',
     stats: [
-      { label: 'Efficiency Gain', value: '+45%' },
-      { label: 'Data Security', value: 'SOC-2 Ready' },
+      { label: 'Workflows', value: 'Custom' },
+      { label: 'Audit Logs', value: 'Included' },
       { label: 'Role Access', value: 'Granular' },
     ],
     features: [
@@ -141,10 +141,10 @@ const showcaseServices = [
     category: 'SEO & Organic Growth',
     title: 'Technical SEO & Lead Generation',
     tagline: 'Dominate Google search results and turn organic visitors into qualified leads.',
-    image: '/images/hero-tech-3d.png',
+    image: '/images/hero-tech-3d.webp',
     stats: [
-      { label: 'Organic Traffic', value: '+300%' },
-      { label: 'Google Rank', value: 'Top 3' },
+      { label: 'Technical Audit', value: 'Included' },
+      { label: 'Speed Tuning', value: 'Included' },
       { label: 'Schema Markup', value: 'Rich Snippets' },
     ],
     features: [
@@ -169,7 +169,7 @@ const showcaseServices = [
     category: 'Video Editing & Motion Design',
     title: '4K Video Editing, Adobe High-Motion & 3D Design',
     tagline: 'Broadcast-quality video editing, Adobe After Effects high-motion graphics, and high-conversion UI/UX.',
-    image: '/images/service-graphic-motion.jpg',
+    image: '/images/service-graphic-motion.webp',
     stats: [
       { label: 'Video Suite', value: 'Premiere & AE' },
       { label: 'Resolution', value: '4K HDR' },
@@ -469,6 +469,7 @@ export default function Services() {
                   <div className="relative w-full h-44 rounded-2xl overflow-hidden mb-4 bg-gradient-to-br from-primary-50/50 to-surface-200/50 flex items-center justify-center p-2 border border-primary-100/60 group-hover:border-primary-200">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
+                      loading="lazy"
                       src={srv.image}
                       alt={srv.title}
                       className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"

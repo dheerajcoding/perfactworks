@@ -160,7 +160,7 @@ export default function GraphicMotionDesignPage() {
                   <div className="relative rounded-3xl overflow-hidden shadow-teal-xl border-2 border-primary-200/80 bg-white/50 backdrop-blur-md p-2">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src="/images/service-graphic-motion.jpg"
+                      src="/images/service-graphic-motion.webp"
                       alt="Video Editing and Adobe High Motion Graphics Suite"
                       fetchPriority="high"
                       className="w-full h-auto rounded-2xl object-cover transition-transform duration-700 group-hover:scale-105"

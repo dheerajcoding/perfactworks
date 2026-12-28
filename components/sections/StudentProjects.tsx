@@ -214,6 +214,7 @@ export default function StudentProjects() {
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
+                  loading="lazy"
                   src="/images/student-learning-3d.jpg"
                   alt="Student learning coding and technology on laptop"
                   className="w-full h-auto object-contain rounded-3xl drop-shadow-[0_20px_30px_rgba(20,184,166,0.22)] transition-transform duration-500 group-hover:scale-105"
@@ -291,6 +292,7 @@ export default function StudentProjects() {
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
+                  loading="lazy"
                   src="/images/student-mentorship-grid.jpg"
                   alt="Student project mentorship toolkit with laptop, diploma, mobile, and communication"
                   className="w-full h-auto object-contain rounded-2xl shadow-teal-lg border border-primary-200/50"

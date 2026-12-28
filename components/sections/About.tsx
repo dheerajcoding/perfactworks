@@ -31,7 +31,8 @@ export default function About() {
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/images/about-office.jpg"
+            loading="lazy"
+            src="/images/about-office.webp"
             alt="PerfactWorks Innovation Center - Our Mission, Vision and Values"
             className="w-full h-auto max-h-[580px] object-cover transition-transform duration-700 group-hover:scale-[1.01]"
           />

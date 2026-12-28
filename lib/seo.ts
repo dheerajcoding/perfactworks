@@ -55,22 +55,11 @@ export function generateOrganizationSchema() {
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'Business Inquiries',
-      email: 'hello@perfactworks.online',
+      email: 'worksperfact@gmail.com',
       availableLanguage: ['English'],
     },
-    sameAs: [
-      'https://linkedin.com/company/perfactworks',
-      'https://github.com/perfactworks',
-      'https://twitter.com/perfactworks',
-    ],
+    // Add your real social profile links here, e.g. sameAs: ['https://www.linkedin.com/company/your-page'],
     foundingDate: '2023',
-    founders: [
-      {
-        '@type': 'Person',
-        name: 'PerfactWorks Founder',
-        jobTitle: 'Chief Technology Officer',
-      },
-    ],
     areaServed: [
       {
         '@type': 'GeoCircle',
@@ -99,11 +88,6 @@ export function generateWebsiteSchema() {
       url: SITE_URL,
     },
     inLanguage: 'en',
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: `${SITE_URL}/?s={search_term_string}`,
-      'query-input': 'required name=search_term_string',
-    },
   }
 }
 
@@ -262,16 +246,11 @@ export function generateLocalBusinessSchema() {
     name: SITE_NAME,
     description: SITE_DESCRIPTION,
     url: SITE_URL,
-    telephone: '+91-XXX-XXX-XXXX',
-    email: 'hello@perfactworks.online',
+    telephone: '+91-92114-65772',
+    email: 'worksperfact@gmail.com',
     address: {
       '@type': 'PostalAddress',
       addressCountry: 'IN',
-    },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: '20.5937',
-      longitude: '78.9629',
     },
     openingHoursSpecification: [
       {
@@ -282,11 +261,6 @@ export function generateLocalBusinessSchema() {
       },
     ],
     priceRange: '$$',
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      reviewCount: '50',
-    },
   }
 }
 

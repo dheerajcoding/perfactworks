@@ -19,7 +19,7 @@ const caseStudies = [
       { label: 'User Rating', value: '4.9/5' },
     ],
     tags: ['Next.js', 'Node.js', 'PostgreSQL', 'Fintech Security', 'Bank APIs'],
-    image: '/images/service-web-saas.png',
+    image: '/images/service-web-saas.webp',
   },
   {
     title: 'Reddington Global Consultancy - Brand Website & Advisory Portal',
@@ -36,7 +36,7 @@ const caseStudies = [
       { label: 'Global Load', value: '<800ms' },
     ],
     tags: ['Next.js 15', 'Tailwind', 'Brand Strategy', 'Framer Motion'],
-    image: '/images/hero-tech-3d.png',
+    image: '/images/hero-tech-3d.webp',
   },
   {
     title: 'RGcare Foundation - NGO & Community Impact Platform',
@@ -53,7 +53,7 @@ const caseStudies = [
       { label: 'Mobile Speed', value: '99/100' },
     ],
     tags: ['React', 'Next.js', 'NGO Platform', 'Payment Integrations'],
-    image: '/images/service-cloud-platform.jpg',
+    image: '/images/service-cloud-platform.webp',
   },
   {
     title: 'Pooja App - Spiritual Booking & Pandit Scheduling Platform',
@@ -70,7 +70,7 @@ const caseStudies = [
       { label: 'Availability', value: '24/7' },
     ],
     tags: ['Flutter', 'Node.js', 'Mobile App', 'Live Streaming'],
-    image: '/images/service-mobile-app.jpg',
+    image: '/images/service-mobile-app.webp',
   },
   {
     title: 'Human Resource Management System',

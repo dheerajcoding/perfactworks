@@ -180,7 +180,8 @@ export default function SaaSMVPPage() {
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/images/service-web-saas.png"
+                    loading="lazy"
+                    src="/images/service-web-saas.webp"
                     alt="SaaS MVP Development 3D Cloud Platform"
                     className="w-full h-auto rounded-3xl object-contain drop-shadow-[0_20px_40px_rgba(20,184,166,0.25)] border border-primary-200/60"
                   />
