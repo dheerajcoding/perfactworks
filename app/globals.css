@@ -440,7 +440,7 @@ html.lenis { scroll-behavior: auto !important; }
 @media (max-width: 899px) { .home .aurora i { animation: none; } }
 @media (min-width: 1280px) { .case-art > * { zoom: 1.18; } }
 .nav-glass > nav { background: rgb(255 255 255 / .92); padding-right: 12px; } @media (min-width: 900px) { .nav-glass > nav { background: rgb(255 255 255 / .84); } }
-@media (max-width: 420px) { .nav-glass .wide { font-size: 21px; } }
+@media (max-width: 480px) { .nav-glass > nav { gap: 8px; padding-left: 16px; padding-right: 10px; } .nav-glass a img { height: 33px !important; } .nav-glass .btn { padding-inline: 14px !important; } }
 #contact { margin-bottom: 16px; } @media (max-width: 899px) { #contact { margin-bottom: 0; } }
 @media (max-width: 639px) {
   .svc, .svc.wide2 { display: grid; grid-template-columns: 1fr 128px; align-items: center; gap: 6px; min-height: 0; padding: 20px 10px 20px 22px; border-radius: 26px; } .svc .txt { grid-column: 1; grid-row: 1; margin: 0; } .svc .art { grid-column: 2; grid-row: 1; width: 128px; } .svc h3 { font-size: 20px; }
@@ -452,3 +452,6 @@ html.lenis { scroll-behavior: auto !important; }
 .mk-orb { flex: none; } @media (max-width: 639px) { .mk-voice { padding: 14px 22px 22px; } .mk-orb { width: 84px; height: 84px; margin-bottom: 8px; } .mk-wave { height: 60px; flex: none; } }
 /* lettering used inside the sample websites */
 .sf { font-family: var(--font-serif), Rupee, Georgia, serif; font-weight: 500; letter-spacing: -0.018em; }
+@media (max-width: 385px) { header nav.shell { gap: 6px !important; padding-inline: 12px 8px !important; } header nav a img, .nav-glass nav a img { height: 27px !important; } header nav .btn, .nav-glass nav .btn { padding-inline: 11px !important; font-size: 14px !important; } header nav button { padding-inline: 6px !important; } }
+.offer { position: relative; overflow: hidden; border-radius: 36px; padding: clamp(28px, 4vw, 60px); color: #fff; background: radial-gradient(circle at 90% 0, rgb(47 211 238 / .55), transparent 45%), linear-gradient(140deg, #052a33, #0a6f78); box-shadow: 0 50px 90px -50px rgb(6 50 60 / .8); } .home .offer .big { color: #fff; } .home .offer p.big { color: #6ff0d8; }
+.offer .ghost:not(.light) { background: #fff; }

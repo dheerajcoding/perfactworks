@@ -49,10 +49,10 @@ const FAQ = [
 export default function Chemists() {
   return (
     <div className="bg-white text-slate-800">
-      <Header tone="petrol" />
+      <Header />
       <main>
         <section className="bg-petrol text-white">
-          <div className="shell grid grid-cols-1 items-center gap-12 pb-20 pt-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+          <div className="shell grid grid-cols-1 items-center gap-12 pb-20 pt-28 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
             <div className="min-w-0">
               <h1 className="wide text-[clamp(38px,4.7vw,64px)] leading-[1.05]">Your store’s website, stock and billing in one system</h1>
               <p className="mt-6 max-w-[48ch] text-lg leading-relaxed text-white/85">For medical stores, hospital pharmacies, wholesalers and pharma companies. Make a bill, and your stock and website update together.</p>

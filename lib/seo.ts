@@ -260,7 +260,6 @@ export function generateLocalBusinessSchema() {
         closes: '18:00',
       },
     ],
-    priceRange: '$$',
   }
 }
 

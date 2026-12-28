@@ -8,7 +8,7 @@ export default function Page() {
     <ServicePage
       title="AI that answers, calls and follows up"
       intro="Chatbots for your website and WhatsApp, voice agents that phone new leads, and automations that remove the copying and pasting."
-      price="AI voice agent"
+      kind="AI voice agent"
       need="ai-voice"
       work={["Call Transcript Analyzer", "AI Voice Agent"]}
       items={[["Website and WhatsApp chatbots", "Answer common questions and pass the rest to a person."], ["AI voice calls", "Follow up with new leads and save the outcome of each call."], ["Connected tools", "Forms, ads, CRM and sheets kept in step automatically."], ["You stay in control", "See every conversation and take over at any point."]]}

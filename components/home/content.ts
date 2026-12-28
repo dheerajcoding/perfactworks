@@ -1,4 +1,4 @@
-// Homepage copy, in one place. Edit text, projects, prices and contact details here.
+// Homepage copy, in one place. Edit text, projects, the starting price and contact details here.
 // Rule for this page: no invented testimonials, logos or statistics. Only numbers you can prove.
 
 export const CONTACT = {
@@ -117,16 +117,17 @@ export const PROCESS = [
   { t: 'Launch and care', d: 'Deployment, monitoring and a support window. Full source code is yours.' },
 ]
 
-// Starting prices. `usd` is what US and other overseas visitors see. Both are yours to change.
-// Keep them in line with ESTIMATOR below. (USD set in Dec 2026 at about ₹92 to $1, rounded up.)
-export const PRICING = [
-  { t: 'Business website', inr: 15000, usd: 175, per: '', d: 'Designed and written for your business, with enquiries going to your WhatsApp and email.', time: '1–2 weeks', href: '/services/web-development', start: '/start/website' },
-  { t: 'WhatsApp and Meta automation', inr: 15000, usd: 175, per: '', d: 'Ad and website leads land in your CRM and get a WhatsApp reply straight away.', time: '1–2 weeks', href: '/start/automation', start: '/start/automation' },
-  { t: 'CRM or internal tool', inr: 60000, usd: 675, per: '', d: 'Built around how your team works: leads, staff, stock, billing, attendance.', time: '3–6 weeks', href: '/services/enterprise-systems', start: '/start/crm' },
-  { t: 'AI voice agent', inr: 50000, usd: 550, per: 'plus call charges', d: 'Calls new leads with your script and logs every outcome.', time: '2–4 weeks', href: '/start/ai-voice', start: '/start/ai-voice' },
-  { t: 'Web app or customer portal', inr: 80000, usd: 875, per: '', d: 'Logins, payments, dashboards and anything your customers need to do online.', time: '4–8 weeks', href: '/services/web-development', start: '/contact?service=web-app' },
-  { t: 'Mobile app', inr: 120000, usd: 1325, per: '', d: 'One build for iPhone and Android, published to both stores.', time: '6–10 weeks', href: '/services/app-development', start: '/contact?service=mobile-app' },
-  { t: 'Care plan', inr: 15000, usd: 175, per: 'a month', d: 'Hosting, backups, fixes and small new features after launch.', time: 'Ongoing', href: '/contact', start: '/contact' },
+// The only price shown on the site. Change it here and it updates everywhere.
+export const WEBSITE_FROM = { inr: 6999, usd: 79 } // usd is what visitors outside India see
+
+export const SERVICE_LIST = [
+  { t: 'Business website', d: 'Designed and written for your business, with enquiries going to your WhatsApp and email.', time: '1–2 weeks', href: '/services/web-development', start: '/start/website' },
+  { t: 'WhatsApp and Meta automation', d: 'Ad and website leads land in your CRM and get a WhatsApp reply straight away.', time: '1–2 weeks', href: '/start/automation', start: '/start/automation' },
+  { t: 'CRM or internal tool', d: 'Built around how your team works: leads, staff, stock, billing, attendance.', time: '3–6 weeks', href: '/services/enterprise-systems', start: '/start/crm' },
+  { t: 'AI voice agent', d: 'Calls new leads with your script and logs every outcome.', time: '2–4 weeks', href: '/start/ai-voice', start: '/start/ai-voice' },
+  { t: 'Web app or customer portal', d: 'Logins, payments, dashboards and anything your customers need to do online.', time: '4–8 weeks', href: '/services/web-development', start: '/contact?service=web-app' },
+  { t: 'Mobile app', d: 'One build for iPhone and Android, published to both stores.', time: '6–10 weeks', href: '/services/app-development', start: '/contact?service=mobile-app' },
+  { t: 'Care plan', d: 'Hosting, backups, fixes and small new features after launch.', time: 'Ongoing', href: '/contact', start: '/contact' },
 ]
 export const USD_RATE = 92 // used by the estimator only
 
@@ -163,7 +164,7 @@ export const ESTIMATOR = {
 }
 
 export const FAQS = [
-  { q: 'How much does a project cost?', a: 'Websites and automations start at ₹15,000 ($175), CRMs at ₹60,000 ($675) and web apps at ₹80,000 ($875). After a free call you get a fixed written quote within 48 hours.' },
+  { q: 'How much does a project cost?', a: 'Websites start from ₹6,999 ($79). For everything else, tell us what you need and your budget, and you get a fixed written quote within 48 hours of the first call.' },
   { q: 'How long until we are live?', a: 'Automation sprints take one to two weeks, CRMs three to six, and larger web or mobile apps six to ten. You see a working staging link every two weeks.' },
   { q: 'Who owns the code?', a: 'You do. Source code, hosting accounts and documentation are handed over when the final payment is made.' },
   { q: 'Do you work with businesses outside India?', a: 'Yes. We work with clients in India and the US over Google Meet, Zoom and WhatsApp, and invoice in rupees or dollars.' },

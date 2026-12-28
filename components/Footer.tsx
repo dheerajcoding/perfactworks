@@ -1,9 +1,9 @@
 import Link from 'next/link'
-import { Wordmark } from './Header'
+import { Logo } from './Header'
 import { CONTACT, waLink } from './home/content'
 
 const COLS = [
-  ['Services', [['For chemists and pharma', '/chemists'], ['Websites and web apps', '/services/web-development'], ['Mobile apps', '/services/app-development'], ['CRM and business systems', '/services/enterprise-systems'], ['SaaS and MVPs', '/services/saas-mvp-development'], ['UI/UX design', '/services/ui-ux-design'], ['AI automation and chatbots', '/services/ai-automation'], ['E-commerce', '/services/ecommerce-development'], ['SEO', '/services/seo-services'], ['Graphics and motion', '/services/graphic-motion-design']]],
+  ['Services', [['All services', '/services'], ['For chemists and pharma', '/chemists'], ['Websites and web apps', '/services/web-development'], ['Mobile apps', '/services/app-development'], ['CRM and business systems', '/services/enterprise-systems'], ['SaaS and MVPs', '/services/saas-mvp-development'], ['UI/UX design', '/services/ui-ux-design'], ['AI automation and chatbots', '/services/ai-automation'], ['E-commerce', '/services/ecommerce-development'], ['SEO', '/services/seo-services'], ['Graphics and motion', '/services/graphic-motion-design']]],
   ['Company', [['About', '/about'], ['Case studies', '/case-studies'], ['Sample websites', '/samples'], ['How we work', '/process'], ['Student projects', '/students'], ['Contact', '/contact']]],
 ] as const
 
@@ -12,7 +12,7 @@ export default function Footer() {
     <footer className="bg-deep text-white">
       <div className="shell grid gap-12 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <Wordmark light />
+          <Link href="/" aria-label="PerfactWorks home" className="inline-block rounded-2xl bg-white px-5 py-4"><Logo className="h-[52px]" /></Link>
           <p className="mt-6 max-w-sm text-white/80">Websites, CRMs, automation and AI for businesses in India and the US.</p>
           <ul className="mt-6 space-y-2">
             <li><a className="hover:underline" href={waLink('Hi PerfactWorks, I would like to discuss a project.')} target="_blank" rel="noopener">WhatsApp {CONTACT.phone}</a></li>

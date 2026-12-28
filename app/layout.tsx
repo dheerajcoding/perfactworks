@@ -23,9 +23,9 @@ export const metadata: Metadata = {
   publisher: SITE_NAME,
   metadataBase: new URL('https://perfactworks.com'),
   icons: {
-    icon: '/icon.png',
-    shortcut: '/icon.png',
-    apple: '/icon.png',
+    icon: '/icon.png?v=2',
+    shortcut: '/icon.png?v=2',
+    apple: '/icon.png?v=2',
   },
   alternates: {
     canonical: '/',
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: '/og-image.jpg',
+        url: '/og-image.jpg?v=2',
         width: 1200,
         height: 630,
         alt: 'PerfactWorks - Web, App & SEO Development Company',
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'PerfactWorks | Web, App & SEO Development Company',
     description: 'Premium web development, app development, and SEO services for India and global businesses.',
-    images: ['/og-image.jpg'],
+    images: ['/og-image.jpg?v=2'],
   },
   robots: {
     index: true,

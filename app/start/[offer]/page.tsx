@@ -1,9 +1,10 @@
+import { Logo } from '@/components/Header'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import Price from '@/components/Price'
 import LeadForm from '@/components/LeadForm'
-import { CONTACT, FAQS, PROCESS, PROOF_NUMBERS, waLink } from '@/components/home/content'
+import { CONTACT, FAQS, PROCESS, PROOF_NUMBERS, waLink, WEBSITE_FROM } from '@/components/home/content'
 import { OFFERS } from '@/components/home/offers'
 
 // Pages for paid ads: one offer, one form, no menu to wander off into, no 3D so they load quickly.
@@ -34,7 +35,7 @@ export default async function StartPage({ params }: Props) {
     <div className="min-h-screen bg-white text-slate-900">
       <header className="border-b border-slate-200">
         <div className="container-custom flex h-16 items-center justify-between gap-4">
-          <span className="font-display text-lg font-bold">Perfact<span className="text-primary-700">Works</span></span>
+          <Logo />
           <a href={waLink(`Hi PerfactWorks, I am interested in: ${o.title}.`)} target="_blank" rel="noopener" className="text-sm font-semibold text-primary-800 underline underline-offset-4">WhatsApp us</a>
         </div>
       </header>
@@ -45,7 +46,7 @@ export default async function StartPage({ params }: Props) {
             <div>
               <h1 className="font-display text-[clamp(32px,5vw,54px)] font-semibold leading-[1.06] tracking-tight text-balance">{o.title}</h1>
               <p className="mt-5 max-w-[52ch] text-lg leading-relaxed text-slate-600">{o.body}</p>
-              <p className="mt-6 text-lg"><strong className="text-2xl">From <Price inr={o.price.inr} usd={o.price.usd} /></strong> <span className="text-slate-600">· live in {o.price.time} · fixed quote before we start</span></p>
+              <p className="mt-6 text-lg">{o.slug === 'website' ? <><strong className="text-2xl">From <Price {...WEBSITE_FROM} /></strong> <span className="text-slate-600">Live in {o.info.time}. Fixed quote before we start.</span></> : <><strong>Send us your needs and budget.</strong> <span className="text-slate-600">You get a fixed quote within 48 hours of the call. Usually live in {o.info.time}.</span></>}</p>
               <a href="#book" className="mt-6 inline-flex h-12 w-full items-center justify-center rounded bg-primary-700 px-6 font-semibold text-white sm:w-auto lg:hidden">Book my free call</a>
               <ul className="mt-7 space-y-3">
                 {o.points.map((p) => (

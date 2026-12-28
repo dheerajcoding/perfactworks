@@ -14,7 +14,7 @@ export default function TermsPage() {
       <h2>Projects</h2>
       <p>Each project runs under a written proposal or contract that sets the scope, timeline, price and payment milestones. Where these terms and a signed contract differ, the contract applies.</p>
       <h2>Prices and estimates on this site</h2>
-      <p>Starting prices are guides only. Your price is the fixed quote we confirm in writing after the discovery call.</p>
+      <p>The starting price is for a basic website and is a guide only. Your price is the fixed quote we confirm in writing after the discovery call.</p>
       <h2>Payments</h2>
       <p>Work is billed in milestones. An advance is due before work starts, and the balance as set out in the proposal.</p>
       <h2>Ownership</h2>

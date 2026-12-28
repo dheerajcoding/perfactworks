@@ -20,7 +20,7 @@ export const NEEDS = [
 ]
 
 const BUDGETS = {
-  INR: ['Under ₹25,000', '₹25,000 – ₹1,00,000', '₹1,00,000 – ₹3,00,000', 'Above ₹3,00,000'],
+  INR: ['₹6,999 – ₹25,000', '₹25,000 – ₹1,00,000', '₹1,00,000 – ₹3,00,000', 'Above ₹3,00,000'],
   USD: ['Under $500', '$500 – $2,000', '$2,000 – $5,000', 'Above $5,000'],
 }
 type Currency = keyof typeof BUDGETS
@@ -163,7 +163,7 @@ export default function LeadForm({ tone = 'light', need = '', cta = 'Book my fre
       </div>
       <div className="sm:col-span-2">
         <div className="flex items-center justify-between">
-          <label htmlFor="lf-budget" className={label}>Project budget {opt}</label>
+          <label htmlFor="lf-budget" className={label}>Your budget {opt}</label>
           <button type="button" onClick={() => { setCurrency(currency === 'INR' ? 'USD' : 'INR'); setF((v) => ({ ...v, budget: '' })) }} className={`mb-1.5 text-sm underline underline-offset-2 ${muted}`}>
             Show in {currency === 'INR' ? 'USD' : 'INR'}
           </button>
@@ -174,8 +174,8 @@ export default function LeadForm({ tone = 'light', need = '', cta = 'Book my fre
         </select>
       </div>
       <div className="sm:col-span-2">
-        <label htmlFor="lf-message" className={label}>Project description {opt}</label>
-        <textarea id="lf-message" name="message" rows={3} value={f.message} onChange={set} className={field} />
+        <label htmlFor="lf-message" className={label}>What do you need? {opt}</label>
+        <textarea id="lf-message" placeholder="Pages, features, deadline, or a site you like" name="message" rows={3} value={f.message} onChange={set} className={field} />
       </div>
       <div className="absolute -left-[9999px]" aria-hidden="true">
         <label htmlFor="lf-website">Leave this empty</label>

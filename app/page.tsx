@@ -5,8 +5,7 @@ import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import LeadForm from '@/components/LeadForm'
 import Price from '@/components/Price'
-import CurrencyToggle from '@/components/CurrencyToggle'
-import { CONTACT, FAQS, PRICING, PROJECTS, waLink } from '@/components/home/content'
+import { CONTACT, FAQS, PROJECTS, WEBSITE_FROM, waLink } from '@/components/home/content'
 import { SAMPLES } from '@/components/samples/list'
 import Hero3D from '@/components/home3d/Hero3D'
 import Motion from '@/components/home3d/Motion'
@@ -76,6 +75,7 @@ export default function Home() {
                 <a href="#contact" data-magnet className="glow">Start Your Project</a>
                 <a href="#work" data-magnet className="ghost">Explore Our Work</a>
               </div>
+              <p className="mt-6 text-lg text-slate-700"><b className="big mr-2 text-[26px]">Websites from <Price {...WEBSITE_FROM} /></b><a href="#contact" className="whitespace-nowrap font-bold text-petrol underline underline-offset-4">Get my quote</a></p>
             </div>
             <Hero3D />
           </div>
@@ -176,11 +176,13 @@ export default function Home() {
 
         <section className="pb-20 sm:pb-28"><div className="shell-w"><h2 data-words className="big mb-10 text-[clamp(34px,5vw,72px)] leading-none">What clients say</h2><Quotes /></div></section>
 
-        <section id="prices" className="scroll-mt-20 bg-white/65 py-20 sm:py-28">
-          <div className="shell-w grid gap-14 lg:grid-cols-[1.25fr_1fr] lg:gap-20">
-            <div>
-              <div className="flex flex-wrap items-end justify-between gap-4"><h2 data-words className="big text-[clamp(32px,4.2vw,58px)] leading-none">Starting prices</h2><CurrencyToggle className="min-h-[44px] font-bold text-petrol underline underline-offset-4" /></div>
-              <ul className="mt-8 border-t-2 border-petrol">{PRICING.map((p) => <li key={p.t} className="border-b border-petrol/20"><Link href={p.start} className="group grid grid-cols-[1fr_auto] items-baseline gap-x-6 py-4"><span className="text-lg font-bold text-deep group-hover:underline">{p.t}</span><b className="big text-xl"><Price inr={p.inr} usd={p.usd} /></b><span className="text-slate-700">{p.time}</span><span className="text-right text-sm text-slate-700">{p.per}</span></Link></li>)}</ul>
+        <section id="quote" className="scroll-mt-20 bg-white/65 py-20 sm:py-28">
+          <div className="shell-w grid items-start gap-14 lg:grid-cols-[1.15fr_1fr] lg:gap-20">
+            <div className="offer">
+              <h2 className="big text-[clamp(28px,3.4vw,46px)] leading-none">Websites from</h2>
+              <p className="big mt-3 text-[clamp(64px,9.5vw,138px)] leading-[.9]"><Price {...WEBSITE_FROM} /></p>
+              <p className="mt-6 max-w-[42ch] text-lg text-white/90">Tell us what you need and the budget you have in mind. You get a fixed price in writing within 48 hours of the first call.</p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row"><a href="#contact" data-magnet className="ghost">Send my needs and budget</a><a href={waLink('Hi PerfactWorks, I need a quote.\nWhat I need: \nMy budget: ')} target="_blank" rel="noopener" data-magnet className="ghost light">Send on WhatsApp</a></div>
             </div>
             <div><h2 data-words className="big text-[clamp(28px,3.2vw,44px)] leading-none">Common questions</h2><div className="mt-7 divide-y divide-petrol/20">{FAQS.map((f) => <details key={f.q} className="faq py-4"><summary>{f.q}</summary><p className="mt-2 pr-6 text-slate-700">{f.a}</p></details>)}</div></div>
           </div>
