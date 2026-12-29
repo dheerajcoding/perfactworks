@@ -1,4 +1,7 @@
+import Link from 'next/link'
+import { PharmaStory, PlayfulChemist, ToyTown } from './play'
 import type { SampleSlug } from './list'
+import { AyurvedaStore, HeritageChemist, HospitalPharmacy, NightChemist, PharmaCompany, RefillPharmacy } from './pharma'
 import { QR } from '../pharmacy/qr'
 import { Batches, ClinicBooking, Emi, GoldPrice, Menu, PharmacyOrder, RoofEstimate, Wholesale } from './widgets'
 
@@ -7,7 +10,7 @@ import { Batches, ClinicBooking, Emi, GoldPrice, Menu, PharmacyOrder, RoofEstima
 const wrap = 'mx-auto w-full max-w-[1160px] px-5 md:px-8'
 const h2 = 'text-[clamp(28px,3.4vw,42px)] leading-[1.12]'
 function Nav({ name, links, cta, btn, serif = false }: { name: string; links: string[]; cta: string; btn: string; serif?: boolean }) {
-  return <div className={`${wrap} flex h-[76px] items-center gap-8`}><span className={`mr-auto text-lg font-bold leading-tight sm:text-xl ${serif ? 'sf !text-2xl' : ''}`}>{name}</span>{links.map((l) => <span key={l} className="hidden text-[15px] md:block">{l}</span>)}<a href="#try" className={`inline-flex min-h-[44px] flex-none items-center whitespace-nowrap px-4 text-[15px] font-semibold ${btn}`}>{cta}</a></div>
+  return <div className={`${wrap} flex h-[76px] items-center gap-8`}><Link href="/" title="PerfactWorks home" className={`mr-auto text-lg font-bold leading-tight sm:text-xl ${serif ? 'sf !text-2xl' : ''}`}>{name}</Link>{links.map((l, i) => <a key={l} href="#try" data-sec={i + 1} className="hidden text-[15px] underline-offset-8 hover:underline md:block">{l}</a>)}<a href="#try" className={`inline-flex min-h-[44px] flex-none items-center whitespace-nowrap px-4 text-[15px] font-semibold ${btn}`}>{cta}</a></div>
 }
 
 function Clinic() {
@@ -110,4 +113,4 @@ function HomeServices() {
   </div>
 }
 
-export const SITES: Record<SampleSlug, () => React.JSX.Element> = { clinic: Clinic, pharmacy: Pharmacy, 'medicine-wholesale': MedicineWholesale, 'real-estate': RealEstate, coaching: Coaching, restaurant: Restaurant, jewellery: Jewellery, 'home-services': HomeServices }
+export const SITES: Record<SampleSlug, () => React.JSX.Element> = { 'playful-chemist': PlayfulChemist, 'pharma-story': PharmaStory, 'toy-town-chemist': ToyTown, 'night-chemist': NightChemist, 'heritage-chemist': HeritageChemist, 'refill-pharmacy': RefillPharmacy, 'pharma-company': PharmaCompany, 'hospital-pharmacy': HospitalPharmacy, 'ayurveda-store': AyurvedaStore, clinic: Clinic, pharmacy: Pharmacy, 'medicine-wholesale': MedicineWholesale, 'real-estate': RealEstate, coaching: Coaching, restaurant: Restaurant, jewellery: Jewellery, 'home-services': HomeServices }

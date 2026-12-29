@@ -82,9 +82,9 @@ export default function Home() {
         </section>
 
         <section className="shell-w relative z-10 -mt-2 pb-6">
-          <Link href="/chemists" className="glassy group grid gap-4 rounded-[28px] p-6 sm:p-8 md:grid-cols-[1fr_auto] md:items-center md:gap-10">
-            <span><b className="big block text-[clamp(21px,2.1vw,30px)] leading-tight">Chemists and pharma companies: website, stock and billing in one system</b><span className="mt-2 block max-w-[78ch] text-slate-700">Uttar Pradesh has told retail pharmacies to run a public website since 1 November 2026. Try our working demo and see the checklist.</span></span>
-            <span className="ghost justify-self-start">Open the demo</span>
+          <Link href="/chemists#designs" className="glassy group grid gap-4 rounded-[28px] p-6 sm:p-8 md:grid-cols-[1fr_auto] md:items-center md:gap-10">
+            <span><b className="big block text-[clamp(21px,2.1vw,30px)] leading-tight">Chemists and pharma companies: website, stock and billing in one system</b><span className="mt-2 block max-w-[78ch] text-slate-700">Uttar Pradesh has told retail pharmacies to run a public website since 1 November 2026. Play with eleven ready designs, three of them in full 3D: throw pills, open a giant capsule or move the cow.</span></span>
+            <span className="ghost justify-self-start">See the designs</span>
           </Link>
         </section>
 
@@ -171,7 +171,7 @@ export default function Home() {
           <div className="reel" tabIndex={0} role="region" aria-label="Sample websites"><div className="reel-in">
             {SAMPLES.map((s) => <Link key={s.slug} href={`/samples/${s.slug}`} prefetch={false} className="group block w-[300px] flex-none sm:w-[430px]"><span className="block overflow-hidden rounded-[22px] border border-white shadow-[0_24px_50px_-28px_rgba(6,60,72,.5)]"><Image src={`/images/sample-${s.slug}.webp`} alt={`Sample ${s.industry} website`} width={800} height={520} className="w-full transition-transform duration-500 group-hover:scale-105" /></span><b className="mt-4 block text-lg text-deep group-hover:underline">{s.industry}</b></Link>)}
           </div></div>
-          <p className="shell-w mt-4 text-slate-700">Made-up businesses, so you can explore the style and features freely.</p>
+          <p className="shell-w mt-4 text-slate-700">Design concepts from our studio. Open one, then ask us to make it yours.</p>
         </section>
 
         <section className="pb-20 sm:pb-28"><div className="shell-w"><h2 data-words className="big mb-10 text-[clamp(34px,5vw,72px)] leading-none">What clients say</h2><Quotes /></div></section>

@@ -1,10 +1,12 @@
+import Image from 'next/image'
+import { PHARMA_SLUGS, SAMPLES } from '@/components/samples/list'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import LeadForm from '@/components/LeadForm'
 import PharmacyDemo from '@/components/pharmacy/PharmacyDemo'
-import { CONTACT, PROMISES, waLink } from '@/components/home/content'
+import { PROJECTS, CONTACT, PROMISES, waLink } from '@/components/home/content'
 
 export const metadata: Metadata = {
   title: 'Medical Store Website, Stock and Billing System | PerfactWorks',
@@ -46,6 +48,8 @@ const FAQ = [
   ['Who updates the stock every week?', 'With our billing system it updates by itself. Otherwise your staff upload one file a week, and we show them how.'],
 ]
 
+const DESIGNS = PHARMA_SLUGS.map((x) => SAMPLES.find((s) => s.slug === x)!)
+
 export default function Chemists() {
   return (
     <div className="bg-white text-slate-800">
@@ -59,6 +63,35 @@ export default function Chemists() {
               <div className="mt-8 flex flex-col gap-3 sm:flex-row"><a href="#book" className="btn btn-white">Get a free demo call</a><a href={waLink('Hi PerfactWorks, I have a medical store / pharma business and want a website, stock and billing system.')} target="_blank" rel="noopener" className="btn btn-line">WhatsApp us</a></div>
             </div>
             <div className="min-w-0"><PharmacyDemo start="bill" /><p className="mt-3 text-sm text-white/80">Working demo with sample data. Save a bill, then open the other two tabs.</p></div>
+          </div>
+        </section>
+
+        <section id="designs" className="scroll-mt-16 py-16 sm:py-24">
+          <div className="shell">
+            <h2 className="wide max-w-3xl text-[clamp(30px,4.4vw,56px)] leading-[1.04] text-deep">Pick a design. We make it yours.</h2>
+            <p className="mt-4 max-w-[60ch] text-lg text-slate-700">Eleven chemist and pharma websites you can open and play with now. The first three are full 3D. We change the name, colours, medicines and language to match your shop. These are design concepts, shown with sample names and details.</p>
+            <div className="mt-11 grid gap-x-8 gap-y-14 md:grid-cols-2">
+              {DESIGNS.map((s) => (
+                <article key={s.slug}>
+                  <Link href={`/samples/${s.slug}`} className="group block overflow-hidden rounded-2xl"><Image src={`/images/sample-${s.slug}.webp`} alt={`${s.industry}: sample website design`} width={800} height={520} className="w-full transition-transform duration-500 group-hover:scale-[1.04]" /></Link>
+                  <h3 className="wide mt-5 text-2xl text-deep">{s.industry}</h3>
+                  <p className="mt-1 text-lg text-slate-700">{s.does}</p>
+                  <p className="mt-4 flex flex-wrap gap-3"><Link href={`/samples/${s.slug}`} className="btn btn-petrol">Open the design</Link><a href={waLink(`Hi PerfactWorks, I like your “${s.name}” design (${s.industry}). I want one like it for my business.`)} target="_blank" rel="noopener" className="btn border border-petrol text-petrol hover:bg-mist">I want this</a></p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-mist py-16 sm:py-24">
+          <div className="shell">
+            <h2 className="wide max-w-3xl text-[clamp(28px,3.8vw,48px)] leading-[1.06] text-deep">Already live for our clients</h2>
+            <p className="mt-4 max-w-[60ch] text-lg text-slate-700">These are real businesses. Open their websites and see how they work.</p>
+            <div className="mt-9 grid gap-7 md:grid-cols-3">
+              {PROJECTS.filter((p) => p.u && p.img).map((p) => (
+                <a key={p.t} href={p.u} target="_blank" rel="noopener" className="group block overflow-hidden rounded-2xl bg-white"><Image src={p.img!} alt={`${p.t} website`} width={1000} height={601} className="w-full" /><span className="block p-5"><b className="text-xl text-deep">{p.t}</b><span className="mt-1 block text-slate-700">{p.d}</span><span className="mt-3 block font-semibold text-petrol underline underline-offset-4">Visit {p.u!.replace('https://', '')}</span></span></a>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -80,7 +113,7 @@ export default function Chemists() {
           <div className="shell">
             <h2 className="wide text-[clamp(30px,3.6vw,46px)] text-deep">What we set up for you</h2>
             <dl className="mt-9 grid gap-x-16 md:grid-cols-2">{GET.map(([t, d]) => <div key={t} className="border-t border-slate-300 py-6"><dt className="wide text-2xl text-deep">{t}</dt><dd className="mt-2 max-w-[52ch] text-slate-700">{d}</dd></div>)}</dl>
-            <p className="mt-6"><Link href="/samples/pharmacy" className="font-semibold text-petrol underline underline-offset-4">Open the sample chemist website</Link></p>
+            <p className="mt-6"><a href="#designs" className="font-semibold text-petrol underline underline-offset-4">See the designs</a></p>
           </div>
         </section>
 

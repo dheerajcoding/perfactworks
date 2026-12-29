@@ -7,7 +7,7 @@ import { SAMPLES } from '@/components/samples/list'
 
 export const metadata: Metadata = {
   title: 'Sample Websites by Industry | PerfactWorks',
-  description: 'Working sample websites for clinics, chemists, medicine wholesalers, real estate, coaching, restaurants, jewellers and US home services. Open one and try it.',
+  description: 'Working sample websites for chemists, pharma companies, clinics, medicine wholesalers, real estate, coaching, restaurants, jewellers and US home services. Open one and try it.',
   alternates: { canonical: '/samples' },
 }
 export default function Samples() {
@@ -16,7 +16,7 @@ export default function Samples() {
       <Header />
       <main className="shell pb-24 pt-32">
         <h1 className="wide max-w-4xl text-[clamp(34px,5vw,62px)] leading-[1.03] text-deep">Sample websites you can try</h1>
-        <p className="mt-5 max-w-2xl text-lg text-slate-600">We made these to show our style and what a site can do. The businesses are made up. For client work, see <Link href="/#work" className="font-semibold text-petrol underline underline-offset-4">real projects</Link>.</p>
+        <p className="mt-5 max-w-2xl text-lg text-slate-600">Design concepts from our studio, shown with sample names and details. For live client work, see <Link href="/#work" className="font-semibold text-petrol underline underline-offset-4">real projects</Link>.</p>
         <div className="mt-12 grid gap-x-8 gap-y-14 md:grid-cols-2">
           {SAMPLES.map((s, i) => (
             <Link key={s.slug} href={`/samples/${s.slug}`} className="group block">
